@@ -763,18 +763,21 @@ a.figure{display:block;text-decoration:none;color:inherit;}
           <div class="body">월세 150만 원 절감 → 2년간 한강 작업실 확보 → 제조공장과 갈등 → 직접생산 욕구 → <b>카본 프레임 시제품 제작</b></div></details>
         <details class="step" data-anim><summary><span class="n">10</span>첫 번째 바닥<span class="caret">▾</span></summary>
           <div class="body">투자비 증가 → 한겨울 자금 고갈 → <b>라면 살 돈도 없음</b> → 폐업 위기</div></details>
-        <details class="step" data-anim data-img="assets/first-order.jpg" data-cap="첫 주문 — 이름을 새긴 어린이용 카본 자전거"><summary><span class="n">11</span>첫 주문<span class="caret">▾</span></summary>
+        <details class="step" data-anim data-img="assets/first-order.jpg" data-cap="첫 주문 — 이름을 새긴 어린이용 카본 자전거"
+                 data-note-lab="" data-note="사람 인생이 바뀌는 건 한순간이다"><summary><span class="n">11</span>첫 주문<span class="caret">▾</span></summary>
           <div class="body">손님 방문 → 어린이용 카본 로드 주문 → <b>첫 주문 500만 원</b> → 주문 증가 → 월 5대 수제 카본자전거 생산</div></details>
-        <details class="step" data-anim data-img="assets/nest.jpg" data-cap="신용보증기금 Start-up NEST 기업 선정서 · 2017.5.15"><summary><span class="n">12</span>29살, 갑자기 7억<span class="caret">▾</span></summary>
+        <details class="step" data-anim data-img="assets/nest.jpg" data-cap="신용보증기금 Start-up NEST 기업 선정서 · 2017.5.15"
+                 data-note-lab="" data-note="사람 인생이 바뀌는 건 한순간이다"><summary><span class="n">12</span>29살, 갑자기 7억<span class="caret">▾</span></summary>
           <div class="body">신용보증기금 NEST 추천 → 지원 → 선정 → <b>7억 보증</b></div></details>
       </div>
     </div>
     <div class="story-aside" data-anim data-swap
-         data-img="assets/container.jpg" data-cap="반포한강, 컨테이너 한 칸에서 시작">
+         data-img="assets/container.jpg" data-cap="반포한강, 컨테이너 한 칸에서 시작"
+         data-note-lab="한겨울, 통장 잔고" data-note="라면 살 돈도 없었다">
       <figure class="figure"><img src="assets/container.jpg" alt="한강 컨테이너 작업실"><figcaption>반포한강, 컨테이너 한 칸에서 시작</figcaption></figure>
       <div class="num-box accent" style="padding:20px 22px">
         <div class="lab">한겨울, 통장 잔고</div>
-        <div class="val" style="font-size:34px">라면 살 돈도 없었다</div>
+        <div class="val" style="font-size:30px">라면 살 돈도 없었다</div>
       </div>
     </div>
   </div>
@@ -1564,6 +1567,7 @@ a.figure{display:block;text-decoration:none;color:inherit;}
     const img   = aside && aside.querySelector('img');
     const cap   = aside && aside.querySelector('figcaption');
     const fig   = aside && aside.querySelector('.figure');
+    const note  = aside && aside.querySelector('.num-box');
 
     /* data-img에 "a.png|a.jpg"처럼 여러 후보를 적으면 먼저 열리는 것을 쓴다.
        파일이 하나도 없으면 이미지를 바꾸지 않고 그대로 둔다. */
@@ -1572,6 +1576,15 @@ a.figure{display:block;text-decoration:none;color:inherit;}
       const opened = steps.find(s => s.open);
       const list = ((opened && opened.dataset.img) || aside.dataset.img).split('|');
       const txt  = (opened && opened.dataset.cap) || aside.dataset.cap;
+
+      /* 사진 옆 문구도 스텝에 따라 바꾼다 (data-note를 지정한 스텝만) */
+      if (note){
+        const d = (opened && opened.dataset.note !== undefined) ? opened.dataset : aside.dataset;
+        const lab = note.querySelector('.lab'), val = note.querySelector('.val');
+        if (lab){ lab.textContent = d.noteLab || ''; lab.hidden = !d.noteLab; }
+        if (val) val.textContent = d.note || '';
+      }
+
       if (list.some(s => img.getAttribute('src') === s)) return;
 
       fig.classList.add('is-swapping');
