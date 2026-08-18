@@ -316,7 +316,7 @@ body{
 /* ============================================================
    스토리 타임라인 (클릭해서 펼치기)
    ============================================================ */
-.story{display:grid;grid-template-columns:1fr 366px;gap:44px;flex:1;min-height:0;}
+.story{display:grid;grid-template-columns:1fr 428px;gap:36px;flex:1;min-height:0;}
 .story-head{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex:none;}
 .story-head h2{font-size:33px;font-weight:800;letter-spacing:-.026em;line-height:1.3;}
 .story-chip{
@@ -370,9 +370,19 @@ body{
 .step .body b{color:var(--ink);font-weight:700;}
 .step:hover{border-color:var(--a);}
 
-.story-aside{display:flex;flex-direction:column;gap:16px;min-height:0;}
-.story-aside .figure{flex:1;min-height:0;display:flex;flex-direction:column;}
-.story-aside .figure img{flex:1;min-height:0;height:auto;}
+.story-aside{display:flex;flex-direction:column;gap:16px;min-height:0;justify-content:center;}
+.story-aside .figure{
+  flex:0 1 auto;min-height:0;max-height:100%;
+  display:flex;flex-direction:column;
+  background:#F3F1ED;
+}
+.story-aside .figure img{
+  flex:0 1 auto;min-height:0;
+  width:100%;height:auto;object-fit:contain;
+  transition:opacity .3s var(--ease);
+}
+.story-aside .figure figcaption{flex:none;}
+.story-aside .figure.is-swapping img{opacity:0;}
 
 /* ============================================================
    위계 다이어그램
@@ -721,15 +731,18 @@ a.figure{display:block;text-decoration:none;color:inherit;}
           <div class="body">5천만 원 정부지원사업 발견 → 부센터장의 만류 → “안 되면 말고” 지원 → 선정 → <b>자금 6천만 원 확보</b></div></details>
         <details class="step" data-anim><summary><span class="n">5</span>제조업에 뛰어들다<span class="caret">▾</span></summary>
           <div class="body">자전거공장 무작정 방문 → 공장에서 1주일 숙식 → 제조 학습 → 시제품 제작 → <b>후속지원금 3천만 원</b></div></details>
-        <details class="step" data-anim><summary><span class="n">6</span>처음으로 큰돈을 빌리다<span class="caret">▾</span></summary>
+        <details class="step" data-anim data-img="assets/bike-model.jpg" data-cap="Fixed Gear Outfitters — 직접 만든 브랜드"><summary><span class="n">6</span>처음으로 큰돈을 빌리다<span class="caret">▾</span></summary>
           <div class="body">기술보증기금 연락 → <b>1억 보증</b> → 가로수길 지하사무실 → 사무실 숙식</div></details>
         <details class="step" data-anim><summary><span class="n">7</span>브랜드를 만들다<span class="caret">▾</span></summary>
           <div class="body">자전거 크루 활동 → 스티커 홍보 → 라이딩 → <b>페이스북 팔로워 1만</b> → 티셔츠 제작 → 무신사 입점</div></details>
       </div>
     </div>
-    <div class="story-aside" data-anim>
-      <figure class="figure" style="flex:1.35"><img src="assets/bike-model.jpg" alt="Fixed Gear Outfitters 브랜드 자전거"></figure>
-      <figure class="figure"><img src="assets/fb-office.jpg" alt="첫 사무실"><figcaption>첫 사무실, 책상 한 칸</figcaption></figure>
+    <div class="story-aside" data-anim data-swap
+         data-img="assets/fb-office.jpg" data-cap="첫 사무실, 책상 한 칸">
+      <figure class="figure">
+        <img src="assets/fb-office.jpg" alt="첫 사무실">
+        <figcaption>첫 사무실, 책상 한 칸</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -778,7 +791,7 @@ a.figure{display:block;text-decoration:none;color:inherit;}
       <div class="steps">
         <details class="step" data-anim open><summary><span class="n">13</span>한강에서 쫓겨날 위기<span class="caret">▾</span></summary>
           <div class="body">서울시 시범사업 종료 → 정식 입찰 전환 → 기존 운영자와 갈등 → 퇴거 압박 → <b>열쇠 교체</b> → 집까지 찾아가 부탁</div></details>
-        <details class="step" data-anim><summary><span class="n">14</span>양주 카본공장<span class="caret">▾</span></summary>
+        <details class="step" data-anim data-img="assets/yangju.jpg" data-cap="양주 130평 카본공장"><summary><span class="n">14</span>양주 카본공장<span class="caret">▾</span></summary>
           <div class="body">공방 사장에 대한 분노 → 직접 공장 결심 → <b>양주 130평 카본공장 설립</b> → 한강 철수</div></details>
         <details class="step" data-anim><summary><span class="n">15</span>기적 같은 한강 입찰<span class="caret">▾</span></summary>
           <div class="body">한강공방 입찰 → 2등 → 탈락 → 1등 업체 세금체납으로 탈락 → 차순위 계약 → <b>한강공방 운영권 확보</b></div></details>
@@ -792,9 +805,12 @@ a.figure{display:block;text-decoration:none;color:inherit;}
           <div class="body">반포 출근 → 굴다리 통과 → 사람들로 가득 찬 내 매장 → <b>“지방에서 0원으로 시작해서 반포에 내 사업장을 만들었다”</b></div></details>
       </div>
     </div>
-    <div class="story-aside" data-anim>
-      <figure class="figure" style="flex:1.1"><img src="assets/hangang-yard.jpg" alt="한강 200평 사업장"><figcaption>반포한강 200평, 컨테이너 8동</figcaption></figure>
-      <figure class="figure"><img src="assets/yangju.jpg" alt="양주 카본공장"><figcaption>양주 130평 카본공장</figcaption></figure>
+    <div class="story-aside" data-anim data-swap
+         data-img="assets/hangang-yard.jpg" data-cap="반포한강 200평, 컨테이너 8동">
+      <figure class="figure">
+        <img src="assets/hangang-yard.jpg" alt="한강 200평 사업장">
+        <figcaption>반포한강 200평, 컨테이너 8동</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -1536,6 +1552,39 @@ a.figure{display:block;text-decoration:none;color:inherit;}
   /* ---------- 등장 애니메이션 순번 ---------- */
   slides.forEach(sl => {
     sl.querySelectorAll('[data-anim]').forEach((el, i) => el.style.setProperty('--i', i));
+  });
+
+  /* ---------- 스토리 아코디언: 한 번에 하나만 + 사진 전환 ---------- */
+  slides.forEach(slide => {
+    const steps = Array.from(slide.querySelectorAll('.step'));
+    if (!steps.length) return;
+
+    const aside = slide.querySelector('.story-aside[data-swap]');
+    const img   = aside && aside.querySelector('img');
+    const cap   = aside && aside.querySelector('figcaption');
+    const fig   = aside && aside.querySelector('.figure');
+
+    function paint(){
+      if (!aside) return;
+      const opened = steps.find(s => s.open);
+      const src = (opened && opened.dataset.img) || aside.dataset.img;
+      const txt = (opened && opened.dataset.cap) || aside.dataset.cap;
+      if (img.getAttribute('src') === src) return;
+
+      fig.classList.add('is-swapping');
+      const pre = new Image();
+      pre.onload = pre.onerror = () => {
+        img.src = src;
+        if (cap) cap.textContent = txt;
+        requestAnimationFrame(() => fig.classList.remove('is-swapping'));
+      };
+      pre.src = src;
+    }
+
+    steps.forEach(st => st.addEventListener('toggle', () => {
+      if (st.open) steps.forEach(o => { if (o !== st) o.open = false; });
+      paint();
+    }));
   });
 
   /* ---------- 숫자 카운트업 ---------- */
