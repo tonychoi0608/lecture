@@ -723,11 +723,11 @@ a.figure{display:block;text-decoration:none;color:inherit;}
       <div class="steps">
         <details class="step" data-anim open><summary><span class="n">1</span>창업의 시작 — 25살<span class="caret">▾</span></summary>
           <div class="body">대학교 4학년 → 진로 고민 → 창업캠프 참가 → <b>“5년 뒤 월 5천”</b>에 꽂힘 → 창업 결심</div></details>
-        <details class="step" data-anim><summary><span class="n">2</span>사업계획서에 미치다<span class="caret">▾</span></summary>
+        <details class="step" data-anim data-img="assets/award-2013.png|assets/award-2013.jpg" data-cap="2013 창업 아이템발표 경진대회 대상(총장상)"><summary><span class="n">2</span>사업계획서에 미치다<span class="caret">▾</span></summary>
           <div class="body">창업보육센터 방문 → 자전거 기어 아이템 → 창업동아리 지원 → 14장 사업계획서 → 1등 → 부센터장 멘토링 → 6개월 몰입 → 창업경진대회 싹쓸이 → <b>상금 1,200만 원</b></div></details>
         <details class="step" data-anim><summary><span class="n">3</span>첫 회사<span class="caret">▾</span></summary>
           <div class="body">사업자등록 → 창업보육센터 책상 하나 → 기존 아이템 포기 → <b>자전거 제조 결심</b></div></details>
-        <details class="step" data-anim><summary><span class="n">4</span>첫 정부지원금<span class="caret">▾</span></summary>
+        <details class="step" data-anim data-img="assets/gov-support.png|assets/gov-support.jpg" data-cap="원광대 창업아이템 사업화 — 1단계 서면평가 통과"><summary><span class="n">4</span>첫 정부지원금<span class="caret">▾</span></summary>
           <div class="body">5천만 원 정부지원사업 발견 → 부센터장의 만류 → “안 되면 말고” 지원 → 선정 → <b>자금 6천만 원 확보</b></div></details>
         <details class="step" data-anim><summary><span class="n">5</span>제조업에 뛰어들다<span class="caret">▾</span></summary>
           <div class="body">자전거공장 무작정 방문 → 공장에서 1주일 숙식 → 제조 학습 → 시제품 제작 → <b>후속지원금 3천만 원</b></div></details>
@@ -1564,21 +1564,27 @@ a.figure{display:block;text-decoration:none;color:inherit;}
     const cap   = aside && aside.querySelector('figcaption');
     const fig   = aside && aside.querySelector('.figure');
 
+    /* data-img에 "a.png|a.jpg"처럼 여러 후보를 적으면 먼저 열리는 것을 쓴다.
+       파일이 하나도 없으면 이미지를 바꾸지 않고 그대로 둔다. */
     function paint(){
       if (!aside) return;
       const opened = steps.find(s => s.open);
-      const src = (opened && opened.dataset.img) || aside.dataset.img;
-      const txt = (opened && opened.dataset.cap) || aside.dataset.cap;
-      if (img.getAttribute('src') === src) return;
+      const list = ((opened && opened.dataset.img) || aside.dataset.img).split('|');
+      const txt  = (opened && opened.dataset.cap) || aside.dataset.cap;
+      if (list.some(s => img.getAttribute('src') === s)) return;
 
       fig.classList.add('is-swapping');
-      const pre = new Image();
-      pre.onload = pre.onerror = () => {
-        img.src = src;
-        if (cap) cap.textContent = txt;
-        requestAnimationFrame(() => fig.classList.remove('is-swapping'));
-      };
-      pre.src = src;
+      (function tryLoad(i){
+        if (i >= list.length){ fig.classList.remove('is-swapping'); return; }
+        const pre = new Image();
+        pre.onload = () => {
+          img.src = list[i];
+          if (cap) cap.textContent = txt;
+          requestAnimationFrame(() => fig.classList.remove('is-swapping'));
+        };
+        pre.onerror = () => tryLoad(i + 1);
+        pre.src = list[i];
+      })(0);
     }
 
     steps.forEach(st => st.addEventListener('toggle', () => {
