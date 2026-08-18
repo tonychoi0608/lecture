@@ -1,0 +1,11 @@
+# 발표자료와 무관한 원본 소스 이미지
+KakaoTalk_*.jpg
+캡처.PNG
+5*_*_*_n.jpg
+
+# OS / 편집기
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>여러분의 첫 번째 사업은 아마 실패할 겁니다 — 최준영</title>
+<style>
+/* Pretendard — 로컬 파일 우선, 없으면 CDN (오프라인 발표 대비) */
+@font-face{
+  font-family:"Pretendard Variable";
+  src:url("assets/PretendardVariable.woff2") format("woff2-variations"),
+      url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2-variations");
+  font-weight:45 920;
+  font-style:normal;
+  font-display:swap;
+}
+/* ============================================================
+   기본 토큰
+   ============================================================ */
+:root{
+  --bg:#FAF8F5;
+  --paper:#FFFFFF;
+  --ink:#2F3540;
+  --ink-2:#5C6472;
+  --ink-3:#98A0AE;
+  --line:#EAE6E0;
+
+  --mint:#5FBFB4;   --mint-s:#DFF4F1;
+  --peach:#EE9481;  --peach-s:#FDE6E0;
+  --lav:#9585CE;    --lav-s:#EBE6F8;
+  --butter:#DDA83F; --butter-s:#FBF0D8;
+  --sky:#6FA3E0;    --sky-s:#E2EDFA;
+  --sage:#6FB884;   --sage-s:#E1F1E6;
+  --rose:#DE7B9B;   --rose-s:#FBE3EA;
+
+  --a:var(--mint);
+  --a-s:var(--mint-s);
+
+  --shadow:0 2px 4px rgba(47,53,64,.03), 0 12px 32px rgba(47,53,64,.06);
+  --shadow-lg:0 4px 8px rgba(47,53,64,.04), 0 24px 60px rgba(47,53,64,.10);
+  --r:20px;
+  --ease:cubic-bezier(.22,.68,.32,1);
+}
+
+[data-accent="mint"]  {--a:var(--mint);  --a-s:var(--mint-s);}
+[data-accent="peach"] {--a:var(--peach); --a-s:var(--peach-s);}
+[data-accent="lav"]   {--a:var(--lav);   --a-s:var(--lav-s);}
+[data-accent="butter"]{--a:var(--butter);--a-s:var(--butter-s);}
+[data-accent="sky"]   {--a:var(--sky);   --a-s:var(--sky-s);}
+[data-accent="sage"]  {--a:var(--sage);  --a-s:var(--sage-s);}
+[data-accent="rose"]  {--a:var(--rose);  --a-s:var(--rose-s);}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+html,body{height:100%;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-feature-settings:"ss01","tnum";
+  overflow:hidden;
+  word-break:keep-all;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ============================================================
+   무대 (16:9 고정 → 화면 크기에 맞춰 스케일)
+   ============================================================ */
+.deck{
+  position:fixed; inset:0;
+  overflow:hidden;
+  background:
+    radial-gradient(1100px 700px at 12% -10%, #F2F7F6 0%, transparent 60%),
+    radial-gradient(900px 640px at 92% 108%, #FBF1EC 0%, transparent 62%),
+    var(--bg);
+}
+.stage{
+  position:absolute; left:50%; top:50%;
+  width:1280px; height:720px;
+  transform-origin:center center;
+  transform:translate(-50%,-50%);
+}
+
+.slide{
+  position:absolute; inset:0;
+  background:var(--paper);
+  border-radius:var(--r);
+  box-shadow:var(--shadow-lg);
+  overflow:hidden;
+  padding:64px 76px;
+  display:flex; flex-direction:column;
+  opacity:0; visibility:hidden;
+  transform:translateY(14px) scale(.99);
+  transition:opacity .42s var(--ease), transform .42s var(--ease), visibility .42s;
+  pointer-events:none;
+}
+.slide.is-active{opacity:1;visibility:visible;transform:none;pointer-events:auto;}
+.slide.is-prev{transform:translateY(-14px) scale(.99);}
+
+/* 슬라이드 배경 장식 */
+.slide::before{
+  content:"";position:absolute;right:-180px;top:-200px;
+  width:520px;height:520px;border-radius:50%;
+  background:var(--a-s);opacity:.6;pointer-events:none;
+  filter:blur(2px);
+}
+.slide::after{
+  content:"";position:absolute;left:-140px;bottom:-220px;
+  width:420px;height:420px;border-radius:50%;
+  background:var(--a-s);opacity:.35;pointer-events:none;
+}
+.slide > *{position:relative;z-index:1;}
+
+/* ============================================================
+   등장 애니메이션
+   ============================================================ */
+[data-anim]{
+  opacity:0;
+  transform:translateY(16px);
+  transition:opacity .5s var(--ease), transform .5s var(--ease);
+  transition-delay:calc(var(--i,0) * 55ms + 120ms);
+}
+.slide.is-active [data-anim]{opacity:1;transform:none;}
+
+/* ============================================================
+   타이포 공통
+   ============================================================ */
+.kicker{
+  display:inline-flex;align-items:center;gap:9px;
+  align-self:flex-start;
+  font-size:15px;font-weight:700;letter-spacing:.02em;
+  color:var(--a);
+  background:var(--a-s);
+  padding:7px 16px;border-radius:999px;
+  margin-bottom:22px;
+}
+.kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--a);flex:none;}
+
+.title{
+  font-size:44px;font-weight:800;line-height:1.28;letter-spacing:-.024em;
+  margin-bottom:26px;
+}
+.title em{font-style:normal;color:var(--a);}
+.title .sub{display:block;font-size:22px;font-weight:600;color:var(--ink-3);margin-top:12px;letter-spacing:-.01em;}
+
+.punch{
+  margin-top:auto;
+  font-size:25px;font-weight:750;line-height:1.5;letter-spacing:-.02em;
+  color:var(--ink);
+  padding:22px 28px;
+  background:linear-gradient(100deg,var(--a-s),transparent 92%);
+  border-left:5px solid var(--a);
+  border-radius:0 14px 14px 0;
+}
+
+/* 불릿 목록 */
+.bullets{list-style:none;display:flex;flex-direction:column;gap:13px;}
+.bullets li{
+  position:relative;
+  font-size:22px;line-height:1.5;font-weight:500;color:var(--ink-2);
+  padding-left:30px;letter-spacing:-.012em;
+}
+.bullets li::before{
+  content:"";position:absolute;left:6px;top:.62em;
+  width:9px;height:9px;border-radius:3px;
+  background:var(--a);opacity:.65;
+  transform:rotate(45deg);
+}
+.bullets li strong{color:var(--ink);font-weight:750;}
+.bullets.two{display:grid;grid-template-columns:1fr 1fr;gap:13px 40px;}
+
+/* 칩 그리드 */
+.chips{display:flex;flex-wrap:wrap;gap:12px;}
+.chip{
+  font-size:21px;font-weight:650;letter-spacing:-.015em;
+  color:var(--ink);
+  background:var(--paper);
+  border:1.5px solid var(--line);
+  padding:14px 22px;border-radius:14px;
+  box-shadow:var(--shadow);
+  transition:transform .22s var(--ease), border-color .22s, box-shadow .22s, background .22s;
+  cursor:default;
+}
+.chip:hover{transform:translateY(-4px);border-color:var(--a);background:var(--a-s);box-shadow:var(--shadow-lg);}
+
+/* 카드 그리드 */
+.cards{display:grid;gap:16px;}
+.cards.c4{grid-template-columns:repeat(4,1fr);}
+.cards.c3{grid-template-columns:repeat(3,1fr);}
+.cards.c2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--paper);
+  border:1.5px solid var(--line);
+  border-radius:16px;
+  padding:22px 22px 20px;
+  box-shadow:var(--shadow);
+  transition:transform .22s var(--ease), border-color .22s, box-shadow .22s;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--a);box-shadow:var(--shadow-lg);}
+.card .ico{
+  width:38px;height:38px;border-radius:11px;
+  background:var(--a-s);color:var(--a);
+  display:grid;place-items:center;
+  font-size:19px;font-weight:800;
+  margin-bottom:13px;
+}
+.card h4{font-size:20px;font-weight:750;letter-spacing:-.018em;line-height:1.35;}
+.card p{font-size:16px;color:var(--ink-3);margin-top:7px;line-height:1.5;font-weight:500;}
+
+/* ============================================================
+   표지
+   ============================================================ */
+.slide--cover{
+  justify-content:center;
+  background:
+    radial-gradient(720px 520px at 82% 18%, var(--mint-s) 0%, transparent 64%),
+    radial-gradient(620px 480px at 14% 90%, var(--peach-s) 0%, transparent 62%),
+    var(--paper);
+}
+.slide--cover::before,.slide--cover::after{display:none;}
+.cover-eyebrow{
+  font-size:19px;font-weight:650;color:var(--ink-3);letter-spacing:-.01em;margin-bottom:26px;
+}
+.cover-title{
+  font-size:74px;font-weight:850;line-height:1.2;letter-spacing:-.038em;
+}
+.cover-title .hl{
+  position:relative;display:inline-block;color:var(--peach);
+}
+.cover-title .hl::after{
+  content:"";position:absolute;left:-4px;right:-4px;bottom:1px;height:15px;
+  background:var(--peach-s);border-radius:4px;z-index:-1;
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .7s var(--ease) .55s;
+}
+.slide--cover.is-active .cover-title .hl::after{transform:scaleX(1);}
+.cover-rule{width:64px;height:5px;border-radius:3px;background:var(--mint);margin:38px 0 26px;}
+.cover-meta{display:flex;align-items:baseline;gap:14px;font-size:21px;color:var(--ink-2);font-weight:600;}
+.cover-meta b{font-size:25px;font-weight:800;color:var(--ink);letter-spacing:-.02em;}
+.cover-hint{
+  position:absolute;right:76px;bottom:56px;
+  font-size:15px;color:var(--ink-3);font-weight:600;
+  display:flex;align-items:center;gap:10px;
+}
+.keycap{
+  display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;
+  border:1.5px solid var(--line);border-bottom-width:3px;border-radius:7px;
+  background:var(--paper);font-size:13px;font-weight:700;color:var(--ink-2);
+}
+
+/* ============================================================
+   파트 구분 슬라이드
+   ============================================================ */
+.slide--part{
+  justify-content:center;
+  background:linear-gradient(126deg,var(--a-s) 0%, var(--paper) 58%);
+}
+.slide--part::before{opacity:.5;}
+.part-no{
+  font-size:15px;font-weight:800;letter-spacing:.18em;color:var(--a);margin-bottom:20px;
+}
+.part-title{font-size:60px;font-weight:850;letter-spacing:-.034em;line-height:1.22;}
+.part-sub{margin-top:22px;font-size:21px;color:var(--ink-2);font-weight:550;line-height:1.6;}
+.part-index{display:flex;gap:10px;margin-top:40px;flex-wrap:wrap;}
+.part-index span{
+  font-size:16px;font-weight:650;color:var(--ink-2);
+  background:var(--paper);border:1.5px solid var(--line);
+  padding:9px 16px;border-radius:999px;
+}
+
+/* ============================================================
+   인용 / 한 문장 슬라이드
+   ============================================================ */
+.slide--statement{justify-content:center;align-items:center;text-align:center;}
+.statement{
+  font-size:50px;font-weight:800;line-height:1.42;letter-spacing:-.03em;max-width:960px;
+}
+.statement small{display:block;font-size:23px;font-weight:600;color:var(--ink-3);margin-top:26px;letter-spacing:-.015em;line-height:1.6;}
+.statement .hl{color:var(--a);}
+
+/* ============================================================
+   숫자 훅
+   ============================================================ */
+.num-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;flex:1;min-height:0;align-content:center;}
+.num-box{
+  border-radius:18px;padding:32px 34px;
+  border:1.5px solid var(--line);background:var(--paper);
+  box-shadow:var(--shadow);
+}
+.num-box.accent{background:linear-gradient(140deg,var(--a-s),var(--paper));border-color:var(--a);}
+.num-box .lab{font-size:18px;font-weight:650;color:var(--ink-3);margin-bottom:10px;}
+.num-box .val{font-size:48px;font-weight:850;letter-spacing:-.035em;line-height:1.1;}
+.num-box.accent .val{color:var(--a);}
+.num-box .val small{font-size:25px;font-weight:750;margin-left:3px;letter-spacing:-.02em;}
+
+/* ============================================================
+   분할 레이아웃 (텍스트 + 이미지)
+   ============================================================ */
+.split{display:grid;grid-template-columns:1fr 440px;gap:48px;flex:1;min-height:0;align-items:center;}
+.split.rev{grid-template-columns:440px 1fr;}
+.split .col{min-width:0;}
+.figure{
+  border-radius:18px;overflow:hidden;
+  box-shadow:var(--shadow-lg);
+  border:1.5px solid var(--line);
+  background:var(--paper);
+  transition:transform .3s var(--ease);
+}
+.figure img{display:block;width:100%;height:100%;object-fit:cover;}
+.figure figcaption{
+  padding:11px 16px;font-size:14px;color:var(--ink-3);font-weight:600;
+  border-top:1px solid var(--line);background:var(--paper);
+}
+.figure:hover{transform:translateY(-4px) scale(1.006);}
+
+/* ============================================================
+   스토리 타임라인 (클릭해서 펼치기)
+   ============================================================ */
+.story{display:grid;grid-template-columns:1fr 366px;gap:44px;flex:1;min-height:0;}
+.story-head{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex:none;}
+.story-head h2{font-size:33px;font-weight:800;letter-spacing:-.026em;line-height:1.3;}
+.story-chip{
+  font-size:13.5px;font-weight:800;letter-spacing:.01em;white-space:nowrap;
+  color:var(--a);background:var(--a-s);padding:7px 14px;border-radius:999px;
+}
+.story-flow{
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+  font-size:16.5px;font-weight:700;color:var(--a);
+  background:var(--a-s);padding:10px 18px;border-radius:12px;margin-bottom:14px;
+  flex:none;
+}
+.story-flow i{font-style:normal;opacity:.5;}
+.steps{
+  display:flex;flex-direction:column;gap:6px;
+  flex:1;min-height:0;justify-content:space-between;
+  overflow-y:auto;scrollbar-width:thin;
+}
+.step{
+  flex:none;
+  border:1.5px solid var(--line);border-radius:12px;
+  background:var(--paper);
+  overflow:hidden;
+  transition:border-color .22s, box-shadow .22s, background .22s;
+}
+.step summary{
+  list-style:none;cursor:pointer;
+  display:flex;align-items:center;gap:12px;
+  padding:9px 16px;
+  font-size:17.5px;font-weight:700;letter-spacing:-.018em;color:var(--ink);
+  user-select:none;
+}
+.step summary::-webkit-details-marker{display:none;}
+.step .n{
+  flex:none;width:26px;height:26px;border-radius:8px;
+  background:var(--a-s);color:var(--a);
+  display:grid;place-items:center;font-size:13px;font-weight:800;
+  transition:background .22s,color .22s;
+}
+.step summary .caret{
+  margin-left:auto;flex:none;color:var(--ink-3);font-size:13px;
+  transition:transform .25s var(--ease);
+}
+.step[open] summary .caret{transform:rotate(180deg);}
+.step[open]{border-color:var(--a);box-shadow:var(--shadow);}
+.step[open] .n{background:var(--a);color:#fff;}
+.step .body{
+  padding:0 16px 11px 54px;
+  font-size:15.5px;line-height:1.55;color:var(--ink-2);font-weight:500;
+}
+.step .body b{color:var(--ink);font-weight:700;}
+.step:hover{border-color:var(--a);}
+
+.story-aside{display:flex;flex-direction:column;gap:16px;min-height:0;}
+.story-aside .figure{flex:1;min-height:0;display:flex;flex-direction:column;}
+.story-aside .figure img{flex:1;min-height:0;height:auto;}
+
+/* ============================================================
+   위계 다이어그램
+   ============================================================ */
+.hier{display:flex;align-items:stretch;gap:10px;margin:6px 0 4px;}
+.hier .lv{
+  flex:1;border-radius:14px;padding:20px 14px;text-align:center;
+  border:1.5px solid var(--line);background:var(--paper);
+  font-size:20px;font-weight:750;letter-spacing:-.02em;
+  display:grid;place-items:center;
+  transition:transform .22s var(--ease),border-color .22s,background .22s;
+}
+.hier .lv:hover{transform:translateY(-5px);}
+.hier .lv[data-rank="4"]{background:var(--a);color:#fff;border-color:var(--a);}
+.hier .lv[data-rank="3"]{background:var(--a-s);border-color:var(--a);color:var(--a);}
+.hier .op{display:grid;place-items:center;font-size:22px;font-weight:800;color:var(--ink-3);flex:none;width:22px;}
+
+/* 흐름 다이어그램 (세로) */
+.flowchain{display:flex;flex-direction:column;gap:7px;align-items:flex-start;}
+.flowchain .node{
+  font-size:21px;font-weight:750;letter-spacing:-.02em;
+  background:var(--paper);border:1.5px solid var(--line);
+  padding:12px 24px;border-radius:12px;box-shadow:var(--shadow);
+  transition:transform .22s var(--ease),border-color .22s,background .22s;
+}
+.flowchain .node:hover{border-color:var(--a);background:var(--a-s);transform:translateX(5px);}
+.flowchain .arr{color:var(--a);font-size:15px;margin-left:26px;font-weight:800;}
+
+/* 질문 카드 */
+.qcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.qcard{
+  background:linear-gradient(150deg,var(--a-s),var(--paper));
+  border:1.5px solid var(--a);border-radius:16px;padding:26px 24px;
+  transition:transform .22s var(--ease),box-shadow .22s;
+}
+.qcard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);}
+.qcard .q{font-size:13px;font-weight:800;color:var(--a);letter-spacing:.1em;margin-bottom:12px;}
+.qcard p{font-size:22px;font-weight:750;line-height:1.42;letter-spacing:-.022em;}
+
+/* 링크 */
+.linkbtn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:17px;font-weight:700;color:var(--a);
+  background:var(--a-s);
+  padding:12px 20px;border-radius:999px;
+  text-decoration:none;
+  border:1.5px solid transparent;
+  transition:transform .2s var(--ease),border-color .2s,box-shadow .2s;
+}
+.linkbtn:hover{transform:translateY(-3px);border-color:var(--a);box-shadow:var(--shadow);}
+.linkbtn .ext{font-size:13px;opacity:.75;}
+a.figure{display:block;text-decoration:none;color:inherit;}
+
+/* 프로필 */
+.profile{display:grid;grid-template-columns:250px 1fr;gap:44px;flex:1;min-height:0;}
+.profile-photo{
+  border-radius:18px;overflow:hidden;border:1.5px solid var(--line);
+  box-shadow:var(--shadow-lg);height:250px;
+}
+.profile-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%;}
+.profile-name{font-size:42px;font-weight:850;letter-spacing:-.03em;margin-top:22px;}
+.profile-tags{margin-top:12px;font-size:15px;color:var(--ink-3);font-weight:600;line-height:1.65;}
+.career{display:flex;flex-direction:column;gap:9px;}
+.career .row{
+  display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:baseline;
+  padding:11px 16px;border-radius:11px;
+  transition:background .2s;
+}
+.career .row:hover{background:var(--a-s);}
+.career .yr{font-size:15px;font-weight:800;color:var(--a);letter-spacing:-.01em;}
+.career .what{font-size:18px;font-weight:650;letter-spacing:-.015em;}
+.career .what small{display:block;font-size:14.5px;color:var(--ink-3);font-weight:550;margin-top:3px;}
+
+.awards{
+  margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:5px 28px;
+  border-top:1.5px solid var(--line);padding-top:16px;
+}
+.awards li{list-style:none;font-size:14.5px;color:var(--ink-2);font-weight:550;line-height:1.55;padding-left:16px;position:relative;}
+.awards li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--a);opacity:.5;}
+.awards li b{color:var(--ink);font-weight:750;}
+
+/* 머스크 인용 슬라이드 */
+.slide--musk{padding:0;background:#1B1F26;}
+.slide--musk::before,.slide--musk::after{display:none;}
+.musk-bg{position:absolute;inset:0;}
+.musk-bg img{
+  width:100%;height:100%;object-fit:cover;object-position:center 22%;
+  opacity:.34;filter:grayscale(.35) blur(1.5px);transform:scale(1.03);
+}
+.musk-inner{
+  position:relative;z-index:2;height:100%;
+  padding:64px 76px;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;
+  background:linear-gradient(180deg,rgba(27,31,38,.72) 0%,rgba(27,31,38,.28) 34%,rgba(27,31,38,.9) 100%);
+}
+.musk-tag{
+  align-self:flex-start;font-size:14px;font-weight:750;letter-spacing:.12em;
+  color:#F2EDE6;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+  padding:8px 16px;border-radius:999px;backdrop-filter:blur(6px);
+}
+.musk-line{margin-bottom:2px;}
+.musk-line .en{font-size:29px;font-weight:750;color:#fff;letter-spacing:-.018em;line-height:1.34;}
+.musk-line .ko{font-size:20px;font-weight:600;color:#CFD6E0;margin-top:5px;letter-spacing:-.015em;}
+.musk-inner .linkbtn{
+  align-self:flex-start;margin-top:14px;
+  color:#1B1F26;background:#F5F1EA;
+}
+.musk-inner .linkbtn:hover{background:#fff;border-color:#fff;}
+
+/* 엔딩 */
+.slide--end{
+  justify-content:center;align-items:center;text-align:center;
+  background:radial-gradient(760px 540px at 50% 42%, var(--mint-s) 0%, var(--paper) 68%);
+}
+.slide--end::before,.slide--end::after{display:none;}
+.end-title{font-size:56px;font-weight:850;letter-spacing:-.035em;line-height:1.3;}
+.end-sig{margin-top:36px;font-size:19px;color:var(--ink-2);font-weight:650;}
+.end-sig b{color:var(--ink);font-weight:800;}
+
+/* ============================================================
+   UI: 진행바 / 컨트롤 / 목차
+   ============================================================ */
+.progress{
+  position:fixed;left:0;top:0;height:3px;width:100%;
+  background:rgba(47,53,64,.07);z-index:50;
+}
+.progress .bar{
+  height:100%;width:0;
+  background:linear-gradient(90deg,var(--mint),var(--peach));
+  transition:width .42s var(--ease);
+}
+
+.hud{
+  position:fixed;right:22px;bottom:18px;z-index:50;
+  display:flex;align-items:center;gap:8px;
+  opacity:.42;transition:opacity .25s;
+}
+.hud:hover{opacity:1;}
+.hud button{
+  width:36px;height:36px;border-radius:11px;
+  border:1.5px solid var(--line);background:rgba(255,255,255,.92);
+  color:var(--ink-2);font-size:15px;font-weight:700;
+  cursor:pointer;display:grid;place-items:center;
+  transition:transform .18s var(--ease),border-color .18s,color .18s,background .18s;
+  backdrop-filter:blur(8px);
+  font-family:inherit;
+}
+.hud button:hover{transform:translateY(-2px);border-color:var(--mint);color:var(--mint);background:#fff;}
+.hud .count{
+  font-size:14px;font-weight:750;color:var(--ink-2);
+  background:rgba(255,255,255,.92);border:1.5px solid var(--line);
+  padding:0 14px;height:36px;display:grid;place-items:center;border-radius:11px;
+  font-variant-numeric:tabular-nums;backdrop-filter:blur(8px);
+}
+.hud .count b{color:var(--ink);}
+
+.edge{
+  position:fixed;top:0;bottom:0;width:11%;z-index:40;cursor:pointer;
+  background:transparent;border:0;
+}
+.edge.l{left:0;} .edge.r{right:0;}
+.edge::after{
+  content:"";position:absolute;top:50%;width:34px;height:34px;
+  margin-top:-17px;border-radius:50%;
+  background:rgba(255,255,255,.9);box-shadow:var(--shadow);
+  opacity:0;transition:opacity .22s;
+  background-repeat:no-repeat;background-position:center;background-size:9px;
+}
+.edge.l::after{left:20px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14' fill='none' stroke='%235C6472' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 1 1 7l6 6'/%3E%3C/svg%3E");}
+.edge.r::after{right:20px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14' fill='none' stroke='%235C6472' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 6 6-6 6'/%3E%3C/svg%3E");}
+.edge:hover::after{opacity:1;}
+
+/* 목차 */
+.toc{
+  position:fixed;inset:0;z-index:60;
+  background:rgba(250,248,245,.95);
+  backdrop-filter:blur(14px);
+  padding:52px 60px;
+  overflow-y:auto;
+  opacity:0;visibility:hidden;
+  transition:opacity .28s var(--ease),visibility .28s;
+}
+.toc.is-open{opacity:1;visibility:visible;}
+.toc h3{font-size:15px;font-weight:800;letter-spacing:.14em;color:var(--ink-3);margin-bottom:26px;}
+.toc-group{margin-bottom:28px;}
+.toc-group > .g-title{
+  font-size:14px;font-weight:800;color:var(--mint);letter-spacing:.06em;
+  margin-bottom:11px;padding-bottom:8px;border-bottom:1.5px solid var(--line);
+}
+.toc-list{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;}
+.toc-list button{
+  text-align:left;border:1.5px solid transparent;background:rgba(255,255,255,.7);
+  border-radius:11px;padding:11px 14px;cursor:pointer;
+  font-family:inherit;font-size:15px;font-weight:600;color:var(--ink-2);
+  letter-spacing:-.012em;line-height:1.4;
+  display:flex;gap:10px;align-items:baseline;
+  transition:transform .18s var(--ease),border-color .18s,color .18s,background .18s;
+}
+.toc-list button .no{font-size:12px;font-weight:800;color:var(--ink-3);flex:none;font-variant-numeric:tabular-nums;}
+.toc-list button:hover{transform:translateY(-2px);border-color:var(--mint);color:var(--ink);background:#fff;}
+.toc-list button.now{border-color:var(--peach);background:var(--peach-s);color:var(--ink);}
+.toc-close{
+  position:fixed;right:44px;top:40px;
+  border:1.5px solid var(--line);background:#fff;border-radius:11px;
+  width:38px;height:38px;cursor:pointer;font-size:16px;color:var(--ink-2);
+  font-family:inherit;
+}
+
+/* 모바일 안내 */
+@media (max-width:640px){
+  .hud{right:12px;bottom:12px;}
+  .toc{padding:38px 22px;}
+  .toc-list{grid-template-columns:1fr 1fr;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important;}
+}
+</style>
+</head>
+<body>
+
+<div class="progress"><div class="bar" id="bar"></div></div>
+
+<div class="deck">
+<div class="stage" id="stage">
+
+<!-- ══════════ 01 표지 ══════════ -->
+<section class="slide slide--cover" data-title="표지" data-group="여는 이야기">
+  <p class="cover-eyebrow" data-anim>38살의 내가 25살의 나에게 해주고 싶은 창업 이야기</p>
+  <h1 class="cover-title" data-anim>여러분의 첫 번째 사업은<br><span class="hl">아마 실패할 겁니다.</span></h1>
+  <div class="cover-rule" data-anim></div>
+  <div class="cover-meta" data-anim><span>고강이엔지(주)</span><b>최준영 팀장</b></div>
+  <div class="cover-hint" data-anim><span class="keycap">→</span> 또는 <span class="keycap">Space</span> 로 넘기기 · <span class="keycap">O</span> 목차</div>
+</section>
+
+<!-- ══════════ 02 프로필 ══════════ -->
+<section class="slide" data-accent="sky" data-title="최준영은 누구인가" data-group="여는 이야기">
+  <div class="kicker" data-anim><span class="dot"></span>SPEAKER</div>
+  <div class="profile">
+    <div class="col" data-anim>
+      <div class="profile-photo"><img src="assets/profile.jpg" alt="최준영"></div>
+      <h2 class="profile-name">최 준 영</h2>
+      <p class="profile-tags">기계공학엔지니어 · 풀스택개발자<br>그래픽디자이너 · 작가 · 스타트업기획자<br>DREAMER · ENTP</p>
+    </div>
+    <div class="col">
+      <div class="career">
+        <div class="row" data-anim><span class="yr">2024.6 – 현재</span><span class="what">고강이엔지 주식회사 팀장<small>창립멤버</small></span></div>
+        <div class="row" data-anim><span class="yr">2021.8 – 2023.12</span><span class="what">주식회사 바쿠스랩 이사<small>창립멤버</small></span></div>
+        <div class="row" data-anim><span class="yr">2016.9 – 2026.6</span><span class="what">주식회사 아웃피터스 대표</span></div>
+        <div class="row" data-anim><span class="yr">2015.4 – 2017.5</span><span class="what">가로수길 서프샵 WAVES 공동대표</span></div>
+        <div class="row" data-anim><span class="yr">2013.11 – 2016.9</span><span class="what">Fixed Gear Outfitters 대표</span></div>
+      </div>
+      <ul class="awards">
+        <li data-anim><b>2026</b> 고강이엔지 벤처기업 인증(혁신성장형)</li>
+        <li data-anim><b>2021</b> 한강자전거공방 운영</li>
+        <li data-anim><b>2025</b> 고강이엔지 매출 10억 달성</li>
+        <li data-anim><b>2019</b> 미국 NAHBS 전시회 참가</li>
+        <li data-anim><b>2025</b> 효도달력 안드로이드 앱 출시</li>
+        <li data-anim><b>2017</b> 신용보증기금 NEST 1기</li>
+        <li data-anim><b>2023</b> 바쿠스랩 신제품 WON-X 출시</li>
+        <li data-anim><b>2017</b> 로아인벤션랩 투자 유치</li>
+        <li data-anim><b>2022</b> 기보벤처캠프 11기</li>
+        <li data-anim><b>2016</b> 창업진흥원 모아모아 투자유치 선정</li>
+        <li data-anim><b>2021</b> 숙취해소 원상환 와디즈 펀딩 2405%</li>
+        <li data-anim><b>2015</b> 창업선도대학 후속지원 선정</li>
+        <li data-anim><b>2021</b> 주식회사 바쿠스랩 창업</li>
+        <li data-anim><b>2013</b> 픽스드기어 아웃피터스 창업</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 03 시작 ══════════ -->
+<section class="slide slide--statement" data-accent="mint" data-title="저도 시작은 창업캠프였습니다" data-group="여는 이야기">
+  <p class="statement" data-anim>저도 시작은 <span class="hl">대학교 창업캠프</span>였습니다.
+    <small data-anim>그래서 이 자리가 저에게 엄청 특별하네요.</small></p>
+</section>
+
+<!-- ══════════ 04 숫자 훅 ══════════ -->
+<section class="slide" data-accent="butter" data-title="그때 꽂힌 숫자" data-group="여는 이야기">
+  <div class="kicker" data-anim><span class="dot"></span>25살, 창업캠프에서 들은 한마디</div>
+  <h2 class="title" data-anim>이 숫자 하나에 <em>인생이 바뀌었습니다</em></h2>
+  <div class="num-grid">
+    <div class="num-box" data-anim>
+      <div class="lab">직장에 다니면</div>
+      <div class="val"><span data-count="500">0</span><small>만 원 / 월</small></div>
+      <div class="lab" style="margin:12px 0 0">5년 동안 그대로</div>
+    </div>
+    <div class="num-box accent" data-anim>
+      <div class="lab">사업을 하면</div>
+      <div class="val"><span data-count="100">0</span><small>만 원 / 월 · 5년</small></div>
+      <div class="lab" style="margin:12px 0 0">그리고 <b style="color:var(--a)">5년 뒤 월 5,000만 원</b></div>
+    </div>
+  </div>
+  <p class="punch" data-anim>“5년만 버티면 된다.” — 그 말에 꽂혀서 창업을 결심했습니다.</p>
+</section>
+
+<!-- ══════════ 05 7년 뒤 ══════════ -->
+<section class="slide" data-accent="sky" data-title="7년 뒤 (뉴스)" data-group="여는 이야기">
+  <div class="split">
+    <div class="col">
+      <div class="kicker" data-anim><span class="dot"></span>그래서 어떻게 됐냐면</div>
+      <h2 class="title" data-anim>7년 뒤.<span class="sub">2020년 8월 3일, 저는 한강에서 헬기로 구조됐습니다.</span></h2>
+      <a class="linkbtn" data-anim href="https://n.news.naver.com/article/056/0010879381" target="_blank" rel="noopener">
+        기사 원문 보기 <span class="ext">↗</span></a>
+    </div>
+    <a class="figure" href="https://n.news.naver.com/article/056/0010879381" target="_blank" rel="noopener" data-anim>
+      <img src="assets/news-flood.jpg" alt="서초소방서, 한강공원서 폭우로 고립된 근로자 구조 (연합뉴스)">
+      <figcaption>연합뉴스 · 2020.08.03 — 클릭하면 기사로 이동합니다</figcaption>
+    </a>
+  </div>
+</section>
+
+<!-- ══════════ 06 ══════════ -->
+<section class="slide slide--statement" data-accent="peach" data-title="그 사이에 많은 일이" data-group="여는 이야기">
+  <p class="statement" data-anim>그런데 그 사이에<br><span class="hl">정말 많은 일</span>이 있었습니다.</p>
+</section>
+
+<!-- ══════════ 07 INTRO ══════════ -->
+<section class="slide slide--part" data-accent="peach" data-title="INTRO" data-group="13년의 기록">
+  <p class="part-no" data-anim>I N T R O</p>
+  <h2 class="part-title" data-anim>저는 25살에<br>아무것도 모르고<br>사업을 시작했습니다</h2>
+  <p class="part-sub" data-anim>13년, 6번의 장(章). 무엇이 있었는지 먼저 보여드리겠습니다.</p>
+  <div class="part-index" data-anim>
+    <span>① 창업에 뛰어들다</span><span>② 한강이라는 기회</span><span>③ 200평까지</span>
+    <span>④ 물에 잠기다</span><span>⑤ 두 번째 사업</span><span>⑥ 다시 제조업으로</span>
+  </div>
+</section>
+
+<!-- ══════════ 08 스토리 1 ══════════ -->
+<section class="slide" data-accent="butter" data-title="① 아무것도 모르던 25살" data-group="13년의 기록">
+  <div class="story-head" data-anim>
+    <h2>아무것도 모르던 25살, 창업에 뛰어들다</h2>
+    <span class="story-chip">CHAPTER 1 · 2013–2015</span>
+  </div>
+  <div class="story">
+    <div class="col" style="display:flex;flex-direction:column;min-height:0">
+      <div class="story-flow" data-anim>0원 <i>→</i> 사업계획서 <i>→</i> 정부지원 <i>→</i> 첫 회사</div>
+      <div class="steps">
+        <details class="step" data-anim open><summary><span class="n">1</span>창업의 시작 — 25살<span class="caret">▾</span></summary>
+          <div class="body">대학교 4학년 → 진로 고민 → 창업캠프 참가 → <b>“5년 뒤 월 5천”</b>에 꽂힘 → 창업 결심</div></details>
+        <details class="step" data-anim><summary><span class="n">2</span>사업계획서에 미치다<span class="caret">▾</span></summary>
+          <div class="body">창업보육센터 방문 → 자전거 기어 아이템 → 창업동아리 지원 → 14장 사업계획서 → 1등 → 부센터장 멘토링 → 6개월 몰입 → 창업경진대회 싹쓸이 → <b>상금 1,200만 원</b></div></details>
+        <details class="step" data-anim><summary><span class="n">3</span>첫 회사<span class="caret">▾</span></summary>
+          <div class="body">사업자등록 → 창업보육센터 책상 하나 → 기존 아이템 포기 → <b>자전거 제조 결심</b></div></details>
+        <details class="step" data-anim><summary><span class="n">4</span>첫 정부지원금<span class="caret">▾</span></summary>
+          <div class="body">5천만 원 정부지원사업 발견 → 부센터장의 만류 → “안 되면 말고” 지원 → 선정 → <b>자금 6천만 원 확보</b></div></details>
+        <details class="step" data-anim><summary><span class="n">5</span>제조업에 뛰어들다<span class="caret">▾</span></summary>
+          <div class="body">자전거공장 무작정 방문 → 공장에서 1주일 숙식 → 제조 학습 → 시제품 제작 → <b>후속지원금 3천만 원</b></div></details>
+        <details class="step" data-anim><summary><span class="n">6</span>처음으로 큰돈을 빌리다<span class="caret">▾</span></summary>
+          <div class="body">기술보증기금 연락 → <b>1억 보증</b> → 가로수길 지하사무실 → 사무실 숙식</div></details>
+        <details class="step" data-anim><summary><span class="n">7</span>브랜드를 만들다<span class="caret">▾</span></summary>
+          <div class="body">자전거 크루 활동 → 스티커 홍보 → 라이딩 → <b>페이스북 팔로워 1만</b> → 티셔츠 제작 → 무신사 입점</div></details>
+      </div>
+    </div>
+    <div class="story-aside" data-anim>
+      <figure class="figure" style="flex:1.35"><img src="assets/bike-model.jpg" alt="Fixed Gear Outfitters 브랜드 자전거"></figure>
+      <figure class="figure"><img src="assets/fb-office.jpg" alt="첫 사무실"><figcaption>첫 사무실, 책상 한 칸</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 09 스토리 2 ══════════ -->
+<section class="slide" data-accent="mint" data-title="② 한강이라는 기회" data-group="13년의 기록">
+  <div class="story-head" data-anim>
+    <h2>우연히 열린 한강이라는 기회</h2>
+    <span class="story-chip">CHAPTER 2 · 2016–2017</span>
+  </div>
+  <div class="story">
+    <div class="col" style="display:flex;flex-direction:column;min-height:0">
+      <div class="story-flow" data-anim>한강공방 <i>→</i> 파산 직전 <i>→</i> 첫 주문 <i>→</i> 7억</div>
+      <div class="steps">
+        <details class="step" data-anim open><summary><span class="n">8</span>우연히 만난 한강자전거공방<span class="caret">▾</span></summary>
+          <div class="body">반포한강 라이딩 → 한강자전거공방 발견 → 명함 전달 → 일주일 뒤 연락 → 공방 대표 미팅 → <b>한강 컨테이너 무상입주</b></div></details>
+        <details class="step" data-anim><summary><span class="n">9</span>한강에서 제조업을 시작하다<span class="caret">▾</span></summary>
+          <div class="body">월세 150만 원 절감 → 2년간 한강 작업실 확보 → 제조공장과 갈등 → 직접생산 욕구 → <b>카본 프레임 시제품 제작</b></div></details>
+        <details class="step" data-anim><summary><span class="n">10</span>첫 번째 바닥<span class="caret">▾</span></summary>
+          <div class="body">투자비 증가 → 한겨울 자금 고갈 → <b>라면 살 돈도 없음</b> → 폐업 위기</div></details>
+        <details class="step" data-anim><summary><span class="n">11</span>첫 주문<span class="caret">▾</span></summary>
+          <div class="body">손님 방문 → 어린이용 카본 로드 주문 → <b>첫 주문 500만 원</b> → 주문 증가 → 월 5대 수제 카본자전거 생산</div></details>
+        <details class="step" data-anim><summary><span class="n">12</span>29살, 갑자기 7억<span class="caret">▾</span></summary>
+          <div class="body">신용보증기금 NEST 추천 → 지원 → 선정 → <b>7억 보증</b></div></details>
+      </div>
+    </div>
+    <div class="story-aside" data-anim>
+      <figure class="figure"><img src="assets/container.jpg" alt="한강 컨테이너 작업실"><figcaption>반포한강, 컨테이너 한 칸에서 시작</figcaption></figure>
+      <div class="num-box accent" style="padding:20px 22px">
+        <div class="lab">한겨울, 통장 잔고</div>
+        <div class="val" style="font-size:34px">라면 살 돈도 없었다</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 10 스토리 3 ══════════ -->
+<section class="slide" data-accent="sage" data-title="③ 컨테이너에서 200평까지" data-group="13년의 기록">
+  <div class="story-head" data-anim>
+    <h2>컨테이너 한 칸에서 200평 사업장까지</h2>
+    <span class="story-chip">CHAPTER 3 · 2017–2020</span>
+  </div>
+  <div class="story">
+    <div class="col" style="display:flex;flex-direction:column;min-height:0">
+      <div class="story-flow" data-anim>퇴거 위기 <i>→</i> 양주공장 <i>→</i> 입찰 역전 <i>→</i> 전성기</div>
+      <div class="steps">
+        <details class="step" data-anim open><summary><span class="n">13</span>한강에서 쫓겨날 위기<span class="caret">▾</span></summary>
+          <div class="body">서울시 시범사업 종료 → 정식 입찰 전환 → 기존 운영자와 갈등 → 퇴거 압박 → <b>열쇠 교체</b> → 집까지 찾아가 부탁</div></details>
+        <details class="step" data-anim><summary><span class="n">14</span>양주 카본공장<span class="caret">▾</span></summary>
+          <div class="body">공방 사장에 대한 분노 → 직접 공장 결심 → <b>양주 130평 카본공장 설립</b> → 한강 철수</div></details>
+        <details class="step" data-anim><summary><span class="n">15</span>기적 같은 한강 입찰<span class="caret">▾</span></summary>
+          <div class="body">한강공방 입찰 → 2등 → 탈락 → 1등 업체 세금체납으로 탈락 → 차순위 계약 → <b>한강공방 운영권 확보</b></div></details>
+        <details class="step" data-anim><summary><span class="n">16</span>컨테이너 1칸에서 200평으로<span class="caret">▾</span></summary>
+          <div class="body">컨테이너 1동 → <b>200평 부지</b> → 컨테이너 6동 → 추가 2동 → 전체 리뉴얼</div></details>
+        <details class="step" data-anim><summary><span class="n">17</span>르꼬끄와 한강 매장<span class="caret">▾</span></summary>
+          <div class="body">데상트코리아 제안 → <b>르꼬끄 한강 매장</b> → 공간 브랜딩 → 라이더 유입 증가</div></details>
+        <details class="step" data-anim><summary><span class="n">18</span>사업의 전성기<span class="caret">▾</span></summary>
+          <div class="body">자전거 제작 → 수리 → 교육 → 용품판매 → 이벤트 → 직원 증가 → 고객 증가 → <b>회사 시스템화</b></div></details>
+        <details class="step" data-anim><summary><span class="n">19</span>처음 느낀 성공<span class="caret">▾</span></summary>
+          <div class="body">반포 출근 → 굴다리 통과 → 사람들로 가득 찬 내 매장 → <b>“지방에서 0원으로 시작해서 반포에 내 사업장을 만들었다”</b></div></details>
+      </div>
+    </div>
+    <div class="story-aside" data-anim>
+      <figure class="figure" style="flex:1.1"><img src="assets/hangang-yard.jpg" alt="한강 200평 사업장"><figcaption>반포한강 200평, 컨테이너 8동</figcaption></figure>
+      <figure class="figure"><img src="assets/yangju.jpg" alt="양주 카본공장"><figcaption>양주 130평 카본공장</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 11 스토리 4 ══════════ -->
+<section class="slide" data-accent="sky" data-title="④ 한순간에 물에 잠기다" data-group="13년의 기록">
+  <div class="story-head" data-anim>
+    <h2>한순간에 모든 것이 물에 잠기다</h2>
+    <span class="story-chip">CHAPTER 4 · 2020</span>
+  </div>
+  <div class="story">
+    <div class="col" style="display:flex;flex-direction:column;min-height:0">
+      <div class="story-flow" data-anim>홍수 <i>→</i> 헬기 구조 <i>→</i> 3억 손실 <i>→</i> 사업 폐지</div>
+      <div class="steps">
+        <details class="step" data-anim open><summary><span class="n">20</span>한강 대홍수<span class="caret">▾</span></summary>
+          <div class="body">며칠간 폭우 → 새벽 5시 공무원 전화 → 한강공방 침수 → <b>분당 1cm 수위 상승</b></div></details>
+        <details class="step" data-anim><summary><span class="n">21</span>목숨 걸고 컨테이너 구조<span class="caret">▾</span></summary>
+          <div class="body">하루 500만 원 대형크레인 호출 → 컨테이너 인양 → 3동 구조 → <b>4번째 컨테이너 고리 파손 → 고립</b></div></details>
+        <details class="step" data-anim><summary><span class="n">22</span>죽을 뻔한 날<span class="caret">▾</span></summary>
+          <div class="body">수위 2.7m → 컨테이너 부상 → 미끄러짐 → 추락 직전 → 119 출동 → <b>서초소방서 헬기 구조</b> → 9시 뉴스</div></details>
+        <details class="step" data-anim><summary><span class="n">23</span>3억 손실<span class="caret">▾</span></summary>
+          <div class="body">일주일 후 물 빠짐 → 매장 초토화 → 제품 유실 → 위탁상품 배상 → 복구 2개월 → <b>약 3억 원 손실</b></div></details>
+        <details class="step" data-anim><summary><span class="n">24</span>다시 시작하려던 순간<span class="caret">▾</span></summary>
+          <div class="body">한강공방 2.0 준비 → 복구 완료 → <b>재도전</b></div></details>
+        <details class="step" data-anim><summary><span class="n">25</span>서울시의 사업 폐지<span class="caret">▾</span></summary>
+          <div class="body">한강사업본부 연락 → 시의회 사업 폐지 결정 → 경찰·소방 출동 → 컨테이너 철거 → 8동 중 2동만 잔존 → <b>보상 없음</b></div></details>
+      </div>
+    </div>
+    <div class="story-aside" data-anim>
+      <a class="figure" href="https://n.news.naver.com/article/056/0010879381" target="_blank" rel="noopener" style="flex:1">
+        <img src="assets/news-flood.jpg" alt="헬기 구조 뉴스">
+        <figcaption>2020.08.03 연합뉴스 ↗</figcaption>
+      </a>
+      <div class="num-box accent" style="padding:20px 22px">
+        <div class="lab">손실</div>
+        <div class="val" style="font-size:40px"><span data-count="3">0</span><small>억 원</small></div>
+        <div class="lab" style="margin:8px 0 0">보상은 없었습니다</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 12 스토리 5 ══════════ -->
+<section class="slide" data-accent="lav" data-title="⑤ 두 번째 사업" data-group="13년의 기록">
+  <div class="story-head" data-anim>
+    <h2>다시 일어서려고 시작한 두 번째 사업</h2>
+    <span class="story-chip">CHAPTER 5 · 2021–2023</span>
+  </div>
+  <div class="story">
+    <div class="col" style="display:flex;flex-direction:column;min-height:0">
+      <div class="story-flow" data-anim>숙취해소제 <i>→</i> 지원금 <i>→</i> 3억 <i>→</i> 동화약품</div>
+      <div class="steps">
+        <details class="step" data-anim open><summary><span class="n">26</span>자전거 사업에 대한 회의<span class="caret">▾</span></summary>
+          <div class="body">술 → 분노 → 무력감 → 자전거회사 매각 추진 → <b>소비재 사업에 대한 욕구</b></div></details>
+        <details class="step" data-anim><summary><span class="n">27</span>숙취해소제와의 만남<span class="caret">▾</span></summary>
+          <div class="body">한의사 형 만남 → 체험 → 효과 확인 → 공동사업 제안 → <b>숙취해소제 사업 시작</b></div></details>
+        <details class="step" data-anim><summary><span class="n">28</span>두 번째 창업<span class="caret">▾</span></summary>
+          <div class="body">정부지원금 5천만 원 → 시제품 생산 → 판매 시작 → <b>초기 매출 발생</b></div></details>
+        <details class="step" data-anim><summary><span class="n">29</span>잘못된 사람을 만나다<span class="caret">▾</span></summary>
+          <div class="body">마케팅 전문가 필요 → 술자리에서 <b>“마케팅 전문가”라는 사람</b> 만남 → 영입</div></details>
+        <details class="step" data-anim><summary><span class="n">30</span>다시 들어온 큰돈<span class="caret">▾</span></summary>
+          <div class="body">기보 벤처캠프 → <b>3억 자금 확보</b></div></details>
+        <details class="step" data-anim><summary><span class="n">31</span>동화약품 미팅<span class="caret">▾</span></summary>
+          <div class="body">동화약품 접촉 → <b>임상시험 요구</b> → 임상 추진 결정</div></details>
+        <details class="step" data-anim><summary><span class="n">32</span>결정적인 판단 미스<span class="caret">▾</span></summary>
+          <div class="body">마케팅 담당자의 반대 → <b>임상비용 대신 마케팅 투입</b> → 사업 본질 이탈</div></details>
+        <details class="step" data-anim><summary><span class="n">33</span>인생에서 가장 힘든 3년<span class="caret">▾</span></summary>
+          <div class="body">자금난 → 투자유치 → 사람 만나러 다님 → 생존 → 반복되는 실패 → <b>3년간 고생</b></div></details>
+      </div>
+    </div>
+    <div class="story-aside" data-anim>
+      <figure class="figure"><img src="assets/wonsanghwan.jpg" alt="숙취해소제 원상환"><figcaption>숙취해소 ‘원상환’ · 와디즈 펀딩 2405%</figcaption></figure>
+      <div class="num-box" style="padding:20px 22px">
+        <div class="lab">가장 뼈아팠던 선택</div>
+        <div class="val" style="font-size:26px;line-height:1.35">임상 대신 마케팅</div>
+        <div class="lab" style="margin:8px 0 0">사업의 본질에서 멀어졌습니다</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 13 스토리 6 ══════════ -->
+<section class="slide" data-accent="peach" data-title="⑥ 다시 제조업으로" data-group="13년의 기록">
+  <div class="story-head" data-anim>
+    <h2>모든 걸 잃고 다시 제조업으로</h2>
+    <span class="story-chip">CHAPTER 6 · 2024–현재</span>
+  </div>
+  <div class="story">
+    <div class="col" style="display:flex;flex-direction:column;min-height:0">
+      <div class="story-flow" data-anim>새로운 인연 <i>→</i> 사업 종료 <i>→</i> 전화 한 통 <i>→</i> 고강이엔지</div>
+      <div class="steps">
+        <details class="step" data-anim open><summary><span class="n">34</span>새로운 인연<span class="caret">▾</span></summary>
+          <div class="body">친구 소개 → 전 직장 대표 소개 → 투자 검토 미팅 → <b>현재 고강이엔지 대표와 첫 만남</b></div></details>
+        <details class="step" data-anim><summary><span class="n">35</span>도움을 받다<span class="caret">▾</span></summary>
+          <div class="body">첫 미팅 → 판매처 개척 지원 → 여러 차례 도움 → <b>관계 형성</b></div></details>
+        <details class="step" data-anim><summary><span class="n">36</span>숙취해소제 사업 종료<span class="caret">▾</span></summary>
+          <div class="body">사업 정리 → 사실상 모든 사업 중단 → <b>“이제 뭐 하지?”</b> → 10일간 휴식</div></details>
+        <details class="step" data-anim><summary><span class="n">37</span>한 통의 전화<span class="caret">▾</span></summary>
+          <div class="body">대표님 전화 → <b>“같이 회사를 만들자”</b> → 특장사업 제안</div></details>
+        <details class="step" data-anim><summary><span class="n">38</span>다시 제조업으로<span class="caret">▾</span></summary>
+          <div class="body">특장사업 합류 → 회사 공동 창업 → <b>고강이엔지 창립멤버</b></div></details>
+        <details class="step" data-anim><summary><span class="n">39</span>현재<span class="caret">▾</span></summary>
+          <div class="body">고강이엔지 성장 → 제조업·기계설계·현장 경험 축적 → <b>다시 사업가로 회사 키우는 중</b></div></details>
+      </div>
+    </div>
+    <div class="story-aside" data-anim>
+      <a class="figure" href="https://www.gokangeng.co.kr" target="_blank" rel="noopener" style="flex:1">
+        <img src="assets/gokang.jpg" alt="고강이엔지 스킵로더">
+        <figcaption>고강이엔지(주) · 2025년 매출 10억 ↗</figcaption>
+      </a>
+      <div class="num-box accent" style="padding:20px 22px">
+        <div class="lab">2025</div>
+        <div class="val" style="font-size:40px">매출 <span data-count="10">0</span><small>억 달성</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 14 회고 ══════════ -->
+<section class="slide slide--statement" data-accent="lav" data-title="돌이켜보면" data-group="13년의 기록">
+  <p class="statement" style="font-size:34px;line-height:1.62" data-anim>
+    그렇게 25살에 아무것도 모르고 시작해서<br>
+    13년 동안 회사를 만들고, 돈을 벌고, 빚도 지고,<br>
+    직원을 뽑고, 사람에게 당하고, 사업을 접고, 다시 시작했습니다.
+    <small data-anim style="font-size:30px;font-weight:800;color:var(--ink);margin-top:34px">
+      돌이켜보면 그때의 저는 <span class="hl">사업에 대해서 정말 아무것도 몰랐습니다.</span></small>
+    <small data-anim>그래서 지금 38살의 제가 25살의 저를 만난다면<br>사업을 시작하기 전에 이것부터 이야기해주고 싶습니다.</small>
+  </p>
+</section>
+
+<!-- ══════════ 15 PART 1 ══════════ -->
+<section class="slide slide--part" data-accent="mint" data-title="PART 1 구분" data-group="PART 1 · 너, 진짜 창업할 사람 맞아?">
+  <p class="part-no" data-anim>P A R T &nbsp;1</p>
+  <h2 class="part-title" data-anim>너, 진짜<br>창업할 사람 맞아?</h2>
+  <div class="part-index" data-anim><span>1. 창업가는 기질이 있다</span><span>2. 계획보다 실행이 먼저다</span><span>3. 학습속도가 문제다</span></div>
+</section>
+
+<!-- ══════════ 16 ══════════ -->
+<section class="slide" data-accent="mint" data-title="1. 창업가는 기질이 있다" data-group="PART 1 · 너, 진짜 창업할 사람 맞아?">
+  <div class="kicker" data-anim><span class="dot"></span>PART 1 · 너, 진짜 창업할 사람 맞아?</div>
+  <h2 class="title" data-anim><em>1.</em> 창업가는 기질이 있다</h2>
+  <div style="display:grid;grid-template-columns:300px 1fr;gap:40px;flex:1;min-height:0">
+    <div class="col">
+      <ul class="bullets" style="gap:10px">
+        <li data-anim>자본금보다 먼저 필요한 것</li>
+        <li data-anim>좋은 아이템보다 먼저 필요한 것</li>
+        <li data-anim>사람보다 먼저 필요한 것</li>
+      </ul>
+      <p style="margin-top:22px;font-size:17px;color:var(--ink-3);font-weight:600;line-height:1.6" data-anim>
+        지금 시대에 필요한 사람은 몽상가다.<br>하지만 꿈만 꾸면 그냥 몽상가다.<br>
+        <b style="color:var(--a)">몽상에 실행이 붙어야 창업가가 된다.</b></p>
+    </div>
+    <div class="col" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="chips">
+        <span class="chip" data-anim>빠른 실행력</span>
+        <span class="chip" data-anim>위기의식</span>
+        <span class="chip" data-anim>반골기질</span>
+        <span class="chip" data-anim>고집</span>
+        <span class="chip" data-anim>불확실성을 견디는 능력</span>
+      </div>
+      <p style="margin-top:26px;font-size:19px;font-weight:700;color:var(--ink-2)" data-anim>⚠️ 멋있어 보여서 창업하지 마라</p>
+    </div>
+  </div>
+  <p class="punch" data-anim>창업가는 직업이라기보다 <b>성향</b>에 가깝다.</p>
+</section>
+
+<!-- ══════════ 17 ══════════ -->
+<section class="slide" data-accent="mint" data-title="2. 계획보다 실행이 먼저다" data-group="PART 1 · 너, 진짜 창업할 사람 맞아?">
+  <div class="kicker" data-anim><span class="dot"></span>PART 1 · 너, 진짜 창업할 사람 맞아?</div>
+  <h2 class="title" data-anim><em>2.</em> 계획보다 실행이 먼저다</h2>
+  <ul class="bullets two">
+    <li data-anim>완벽하게 준비될 때까지 기다리지 마라</li>
+    <li data-anim>사업계획은 대부분 깨진다</li>
+    <li data-anim><strong>계획보다 방향</strong>이 중요하다</li>
+    <li data-anim>오늘 당장 할 수 있는 것을 해라</li>
+    <li data-anim>움직이면 다음 일이 생긴다</li>
+    <li data-anim>생각보다 사람들은 나에게 관심이 없다</li>
+    <li data-anim>실패해도 아무도 오래 기억하지 않는다</li>
+    <li data-anim><strong>그냥 질러라</strong></li>
+  </ul>
+  <p class="punch" data-anim>창업가는 정답을 알고 움직이는 사람이 아니라<br><b>움직이면서 정답을 찾는 사람</b>이다.</p>
+</section>
+
+<!-- ══════════ 18 ══════════ -->
+<section class="slide" data-accent="mint" data-title="3. 학습속도가 문제다" data-group="PART 1 · 너, 진짜 창업할 사람 맞아?">
+  <div class="kicker" data-anim><span class="dot"></span>PART 1 · 너, 진짜 창업할 사람 맞아?</div>
+  <h2 class="title" data-anim><em>3.</em> 모르는 건 문제가 아니다.<br>느리게 배우는 게 문제다</h2>
+  <ul class="bullets two" style="gap:11px 40px">
+    <li data-anim>대표는 처음부터 전문가일 수 없다</li>
+    <li data-anim>가르쳐주는 사람이 없다. <strong>책을 많이 읽어라</strong></li>
+    <li data-anim>필요한 전문지식은 그때그때 배워라</li>
+    <li data-anim>AI와 유튜브도 적극적으로 활용해라</li>
+    <li data-anim>영업·마케팅·회계·법률·생산·조직관리 전부</li>
+    <li data-anim>대표는 결국 모든 분야의 언어를 알아야 한다</li>
+    <li data-anim>사업을 오래 하면 온갖 잡지식이 늘어난다</li>
+    <li data-anim><strong>사업은 종합예술이다</strong></li>
+  </ul>
+  <p class="punch" data-anim>창업가의 경쟁력 = <b style="color:var(--a)">학습속도 × 실행속도</b></p>
+</section>
+
+<!-- ══════════ 19 PART 2 ══════════ -->
+<section class="slide slide--part" data-accent="butter" data-title="PART 2 구분" data-group="PART 2 · 그래서 사업이라는 게 뭔데?">
+  <p class="part-no" data-anim>P A R T &nbsp;2</p>
+  <h2 class="part-title" data-anim>그래서<br>사업이라는 게 뭔데?</h2>
+  <div class="part-index" data-anim><span>4. 만든다고 사업이 아니다</span><span>5. 매출 없는 회사</span><span>6. 가치창출 게임</span><span>7. 내가 필요한 것</span></div>
+</section>
+
+<!-- ══════════ 20 ══════════ -->
+<section class="slide" data-accent="butter" data-title="4. 만든다고 사업이 되는 게 아니다" data-group="PART 2 · 그래서 사업이라는 게 뭔데?">
+  <div class="kicker" data-anim><span class="dot"></span>PART 2 · 그래서 사업이라는 게 뭔데?</div>
+  <h2 class="title" data-anim><em>4.</em> 만든다고 사업이 되는 게 아니다</h2>
+  <ul class="bullets">
+    <li data-anim>제품을 만드는 것은 <strong>사업의 시작일 뿐</strong>이다</li>
+    <li data-anim>기술자가 가장 많이 착각하는 부분</li>
+    <li data-anim>좋은 제품을 만들면 알아서 팔릴까?</li>
+    <li data-anim>마케팅과 세일즈를 반드시 배워야 한다</li>
+  </ul>
+  <div class="cards c4" style="margin-top:26px">
+    <div class="card" data-anim><div class="ico">1</div><h4>만들고</h4><p>제품 개발</p></div>
+    <div class="card" data-anim><div class="ico">2</div><h4>알리고</h4><p>마케팅</p></div>
+    <div class="card" data-anim><div class="ico">3</div><h4>팔고</h4><p>세일즈</p></div>
+    <div class="card" data-anim><div class="ico">4</div><h4>돈을 받아야</h4><p>비로소 사업</p></div>
+  </div>
+  <p class="punch" data-anim>제품개발은 <b>사업의 일부</b>일 뿐이다.</p>
+</section>
+
+<!-- ══════════ 21 ══════════ -->
+<section class="slide" data-accent="butter" data-title="5. 매출 없는 회사는 사업이 아니다" data-group="PART 2 · 그래서 사업이라는 게 뭔데?">
+  <div class="kicker" data-anim><span class="dot"></span>PART 2 · 그래서 사업이라는 게 뭔데?</div>
+  <h2 class="title" style="margin-bottom:18px" data-anim><em>5.</em> 매출 없는 회사는 사업이 아니다
+    <span class="sub" style="font-size:26px;color:var(--a);font-weight:800;margin-top:10px">가격 × 판매량 = 매출</span></h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1;min-height:0;align-items:start">
+    <ul class="bullets" style="gap:10px">
+      <li data-anim>사업자등록증을 냈다고 사업가가 되는 것은 아니다</li>
+      <li data-anim>로고보다 고객 · 사무실보다 고객 · <strong>명함보다 고객</strong></li>
+      <li data-anim>매출처도 없이 무작정 시작하지 마라</li>
+      <li data-anim>동네 치킨집도 매일 매출을 만든다</li>
+      <li data-anim><strong>창업놀이와 사업을 구분해라</strong></li>
+    </ul>
+    <div class="qcards" style="grid-template-columns:1fr">
+      <div class="qcard" data-anim style="padding:18px 22px"><div class="q">Q1</div><p>누가 이걸 돈 주고 살 것인가?</p></div>
+      <div class="qcard" data-anim style="padding:18px 22px"><div class="q">Q2</div><p>얼마를 낼 것인가?</p></div>
+      <div class="qcard" data-anim style="padding:18px 22px"><div class="q">Q3</div><p>그런 사람이 몇 명 있는가?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 22 ══════════ -->
+<section class="slide" data-accent="rose" data-title="6. 사업은 가치창출 게임이다" data-group="PART 2 · 그래서 사업이라는 게 뭔데?">
+  <div class="kicker" data-anim><span class="dot"></span>PART 2 · 그래서 사업이라는 게 뭔데?</div>
+  <h2 class="title" style="margin-bottom:8px" data-anim><em>6.</em> 사업은 가치창출 게임이다
+    <span class="sub">사업의 가치란 ‘다른 사람의 기분을 더 좋게 만드는 것’이라고 생각합니다.</span></h2>
+  <div class="cards c4" style="margin-top:12px">
+    <div class="card" data-anim><div class="ico">⏱</div><h4>시간을 아껴준다</h4></div>
+    <div class="card" data-anim><div class="ico">₩</div><h4>돈을 벌게 해준다</h4></div>
+    <div class="card" data-anim><div class="ico">↓</div><h4>귀찮음을 줄인다</h4></div>
+    <div class="card" data-anim><div class="ico">☁</div><h4>불안을 없애준다</h4></div>
+    <div class="card" data-anim><div class="ico">☺</div><h4>즐겁게 해준다</h4></div>
+    <div class="card" data-anim><div class="ico">✦</div><h4>편리하게 만든다</h4></div>
+    <div class="card" data-anim><div class="ico">↑</div><h4>자존감을 높여준다</h4></div>
+    <div class="card" data-anim><div class="ico">✔</div><h4>문제를 해결해준다</h4></div>
+  </div>
+  <p class="punch" data-anim>내가 만드는 것은 <b>누구의 어떤 상태</b>를 더 좋게 만드는가?<br>
+    <span style="font-size:19px;font-weight:600;color:var(--ink-2)">얼마나 많은 사람을 · 얼마나 크게 좋게 만드느냐가 사업의 크기를 결정한다.</span></p>
+</section>
+
+<!-- ══════════ 23 ══════════ -->
+<section class="slide" data-accent="rose" data-title="7. 내가 진짜 필요한 것을 만들어라" data-group="PART 2 · 그래서 사업이라는 게 뭔데?">
+  <div class="kicker" data-anim><span class="dot"></span>PART 2 · 그래서 사업이라는 게 뭔데?</div>
+  <h2 class="title" data-anim><em>7.</em> 내가 진짜 필요한 것을 만들어라</h2>
+  <div style="display:grid;grid-template-columns:1fr 300px;gap:48px;flex:1;min-height:0">
+    <ul class="bullets" style="gap:12px">
+      <li data-anim>억지로 고객의 문제를 상상하지 마라</li>
+      <li data-anim><strong>내가 정말 불편한 문제</strong>를 찾아라</li>
+      <li data-anim>내가 정말 사고 싶은 것을 만들어라</li>
+      <li data-anim>내가 정말 좋아하는 것을 해라</li>
+      <li data-anim>그리고 <strong>나와 같은 사람</strong>을 찾아라</li>
+      <li data-anim>대표가 진짜 믿는 문제여야 오래 할 수 있다</li>
+      <li data-anim>이것이 회사의 미션과 연결된다</li>
+      <li data-anim>하고자 하는 바가 명확하면 <strong>의사결정이 쉬워진다</strong></li>
+    </ul>
+    <div class="flowchain" data-anim>
+      <span class="node">내 문제</span><span class="arr">▼</span>
+      <span class="node">해결</span><span class="arr">▼</span>
+      <span class="node">나와 같은 사람</span><span class="arr">▼</span>
+      <span class="node">고객</span><span class="arr">▼</span>
+      <span class="node" style="background:var(--a);color:#fff;border-color:var(--a)">시장</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 24 PART 3 ══════════ -->
+<section class="slide slide--part" data-accent="sky" data-title="PART 3 구분" data-group="PART 3 · 창업 시작하면 알아야 할 것">
+  <p class="part-no" data-anim>P A R T &nbsp;3</p>
+  <h2 class="part-title" data-anim>창업 시작하면<br>알아야 할 것</h2>
+  <div class="part-index" data-anim>
+    <span>8. 돈은 공중에 떠다닌다</span><span>9. 작은 돈과 큰돈</span><span>10. 아름답지 않다</span>
+    <span>11. 별의별 사람</span><span>12. 대표는 높은 사람이 아니다</span><span>13. 직원을 뽑는다는 것</span></div>
+</section>
+
+<!-- ══════════ 25 ══════════ -->
+<section class="slide" data-accent="sky" data-title="8. 돈은 공중에 떠다닌다" data-group="PART 3 · 창업 시작하면 알아야 할 것">
+  <div class="kicker" data-anim><span class="dot"></span>PART 3 · 창업 시작하면 알아야 할 것</div>
+  <h2 class="title" style="margin-bottom:14px" data-anim><em>8.</em> 돈은 공중에 떠다닌다
+    <span class="sub">“돈이 없어서 사업을 못 한다?” — 찾으면 많습니다.</span></h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:44px;flex:1;min-height:0">
+    <div class="col">
+      <p style="font-size:15px;font-weight:800;color:var(--ink-3);letter-spacing:.08em;margin-bottom:14px" data-anim>0원에서 시작한 돈의 흐름</p>
+      <div class="career" style="gap:4px">
+        <div class="row" data-anim><span class="yr">창업경진대회</span><span class="what">1,200만 원</span></div>
+        <div class="row" data-anim><span class="yr">정부지원금</span><span class="what">5,000만 원</span></div>
+        <div class="row" data-anim><span class="yr">후속지원</span><span class="what">3,000만 원</span></div>
+        <div class="row" data-anim><span class="yr">기술보증기금</span><span class="what">1억 원</span></div>
+        <div class="row" data-anim><span class="yr">신용보증기금</span><span class="what">7억 원</span></div>
+      </div>
+    </div>
+    <div class="col" style="display:flex;flex-direction:column;justify-content:center">
+      <p style="font-size:15px;font-weight:800;color:var(--ink-3);letter-spacing:.08em;margin-bottom:14px" data-anim>돈이 있는 곳</p>
+      <div class="chips">
+        <span class="chip" data-anim style="font-size:18px;padding:11px 18px">정부지원금</span>
+        <span class="chip" data-anim style="font-size:18px;padding:11px 18px">고객의 돈</span>
+        <span class="chip" data-anim style="font-size:18px;padding:11px 18px">투자자의 돈</span>
+        <span class="chip" data-anim style="font-size:18px;padding:11px 18px">금융기관의 돈</span>
+        <span class="chip" data-anim style="font-size:18px;padding:11px 18px">거래처 신용</span>
+        <span class="chip" data-anim style="font-size:18px;padding:11px 18px">선주문</span>
+        <span class="chip" data-anim style="font-size:18px;padding:11px 18px">파트너십</span>
+      </div>
+    </div>
+  </div>
+  <p class="punch" data-anim>신용 = 돈</p>
+</section>
+
+<!-- ══════════ 26 ══════════ -->
+<section class="slide" data-accent="sky" data-title="9. 작은 돈은 아끼고 큰돈은 제대로" data-group="PART 3 · 창업 시작하면 알아야 할 것">
+  <div class="kicker" data-anim><span class="dot"></span>PART 3 · 창업 시작하면 알아야 할 것</div>
+  <h2 class="title" data-anim><em>9.</em> 작은 돈은 아끼고<br>큰돈은 제대로 써라</h2>
+  <div class="cards c2" style="margin-bottom:20px">
+    <div class="card" data-anim style="background:linear-gradient(150deg,var(--a-s),var(--paper))">
+      <div class="ico">小</div><h4>자잘한 돈은 구두쇠처럼</h4><p>돈을 안 쓰는 것과 돈을 잘 쓰는 것은 다르다</p></div>
+    <div class="card" data-anim style="background:linear-gradient(150deg,var(--a-s),var(--paper))">
+      <div class="ico">大</div><h4>성장에 필요한 큰돈은 과감하게</h4><p>써야 할 때 못 쓰면 기회는 사라진다</p></div>
+  </div>
+  <ul class="bullets">
+    <li data-anim><strong>현금이 떨어지면 선택지가 사라진다</strong></li>
+    <li data-anim>너무 몰빵하지 마라</li>
+    <li data-anim>감당 가능한 실패를 위해 <strong>예비자금을 남겨라</strong></li>
+  </ul>
+</section>
+
+<!-- ══════════ 27 ══════════ -->
+<section class="slide" data-accent="peach" data-title="10. 창업은 절대 아름답지 않다" data-group="PART 3 · 창업 시작하면 알아야 할 것">
+  <div class="kicker" data-anim><span class="dot"></span>PART 3 · 창업 시작하면 알아야 할 것</div>
+  <h2 class="title" data-anim><em>10.</em> 창업은 절대 아름답지 않다</h2>
+  <ul class="bullets two">
+    <li data-anim>워라밸? <strong>기대하지 마라</strong></li>
+    <li data-anim>밥 먹으면서도 일한다</li>
+    <li data-anim>아침부터 잘 때까지 일이 끊이지 않는다</li>
+    <li data-anim>자다가 전화 받을 수도 있다</li>
+    <li data-anim>하루 16시간씩 몇 년을 버틸 수 있는가</li>
+    <li data-anim>하나 해결하면 또 하나가 터진다</li>
+    <li data-anim>휴가를 못 갈 수도 있다</li>
+    <li data-anim>1부터 100까지 전부 신경 써야 한다</li>
+  </ul>
+  <p class="punch" data-anim><b>잘되는 게 신기한 것이고, 안 되는 것이 정상이다.</b><br>
+    <span style="font-size:19px;font-weight:600;color:var(--ink-2)">사업은 생각보다 훨씬 힘든 일입니다.</span></p>
+</section>
+
+<!-- ══════════ 28 ══════════ -->
+<section class="slide" data-accent="peach" data-title="11. 별의별 사람을 다 만난다" data-group="PART 3 · 창업 시작하면 알아야 할 것">
+  <div class="kicker" data-anim><span class="dot"></span>PART 3 · 창업 시작하면 알아야 할 것</div>
+  <h2 class="title" data-anim><em>11.</em> 사업하면 세상에<br>별의별 사람을 다 만나게 된다</h2>
+  <ul class="bullets">
+    <li data-anim>좋은 사람도 만난다</li>
+    <li data-anim>이상한 사람도 만난다</li>
+    <li data-anim><strong>직원에게 뒤통수를 맞을 수도 있다</strong></li>
+    <li data-anim>거래처에서 문제가 생길 수도 있다</li>
+    <li data-anim>계약, 법률, 세금, 인사 문제까지 전부 터진다</li>
+    <li data-anim>사업을 하면 원하지 않아도 <strong>사람 공부</strong>를 하게 된다</li>
+  </ul>
+  <p class="punch" data-anim>사업은 사회를 <b>가장 비싼 수업료</b>를 내고 배우는 방법이다.</p>
+</section>
+
+<!-- ══════════ 29 ══════════ -->
+<section class="slide" data-accent="lav" data-title="12. 대표가 제일 높은 사람이 아니다" data-group="PART 3 · 창업 시작하면 알아야 할 것">
+  <div class="kicker" data-anim><span class="dot"></span>PART 3 · 창업 시작하면 알아야 할 것</div>
+  <h2 class="title" style="margin-bottom:22px" data-anim><em>12.</em> 대표가 제일 높은 사람이 아니다</h2>
+  <div class="hier" data-anim>
+    <div class="lv" data-rank="0">대표</div><div class="op">&lt;</div>
+    <div class="lv" data-rank="1">직원</div><div class="op">=</div>
+    <div class="lv" data-rank="1">협력사</div><div class="op">&lt;</div>
+    <div class="lv" data-rank="3">투자자</div><div class="op">&lt;</div>
+    <div class="lv" data-rank="4">고객</div>
+  </div>
+  <ul class="bullets two" style="margin-top:26px">
+    <li data-anim>초기 대표는 <strong>직원보다 못한 노동력</strong>이다</li>
+    <li data-anim>업무범위도 없다</li>
+    <li data-anim>월급도 보장되지 않는다</li>
+    <li data-anim>문제가 생기면 최종 책임자는 대표다</li>
+    <li data-anim>퇴근시간도 없다</li>
+    <li data-anim>권한이 큰 만큼 책임도 가장 크다</li>
+  </ul>
+  <p class="punch" data-anim>대표라는 직함은 <b>권력의 이름이 아니라 책임의 이름</b>이다.</p>
+</section>
+
+<!-- ══════════ 30 ══════════ -->
+<section class="slide" data-accent="lav" data-title="13. 직원을 뽑는 순간" data-group="PART 3 · 창업 시작하면 알아야 할 것">
+  <div class="kicker" data-anim><span class="dot"></span>PART 3 · 창업 시작하면 알아야 할 것</div>
+  <h2 class="title" data-anim><em>13.</em> 직원을 뽑는 순간<br>나만의 사업이 아니게 된다</h2>
+  <div class="cards c2" style="margin-bottom:22px">
+    <div class="card" data-anim><div class="ico">1</div><h4>혼자 할 때</h4><p>내가 망하면 나만 망한다</p></div>
+    <div class="card" data-anim style="background:linear-gradient(150deg,var(--a-s),var(--paper));border-color:var(--a)">
+      <div class="ico">+1</div><h4>직원이 들어오는 순간</h4><p>게임이 완전히 달라진다</p></div>
+  </div>
+  <ul class="bullets">
+    <li data-anim>직원에게는 <strong>가족</strong>이 있다</li>
+    <li data-anim>회사가 흔들리면 그 사람의 삶도 흔들린다</li>
+    <li data-anim>“하다 안 되면 말지”라는 마음으로 직원을 뽑으면 안 된다</li>
+  </ul>
+  <p class="punch" data-anim>팀원이 생기면 <b>그 사람의 인생을 책임질 각오</b>가 있어야 한다.</p>
+</section>
+
+<!-- ══════════ 31 PART 4 ══════════ -->
+<section class="slide slide--part" data-accent="rose" data-title="PART 4 구분" data-group="PART 4 · 실패와 리스크">
+  <p class="part-no" data-anim>P A R T &nbsp;4</p>
+  <h2 class="part-title" data-anim>실패와 리스크</h2>
+  <div class="part-index" data-anim><span>14. 첫 사업은 아마 실패한다</span><span>15. 감당 가능한 정도로 망해라</span><span>16. 사업가의 그릇</span></div>
+</section>
+
+<!-- ══════════ 32 ══════════ -->
+<section class="slide" data-accent="rose" data-title="14. 첫 번째 사업은 아마 실패합니다" data-group="PART 4 · 실패와 리스크">
+  <div class="kicker" data-anim><span class="dot"></span>PART 4 · 실패와 리스크</div>
+  <h2 class="title" data-anim><em>14.</em> 여러분의 첫 번째 사업은<br>아마 실패할 겁니다</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:44px;flex:1;min-height:0;align-items:center">
+    <ul class="bullets" style="gap:11px">
+      <li data-anim>첫 사업이 성공할 것이라고 기대하지 마라</li>
+      <li data-anim>사업은 생각처럼 움직이지 않는다</li>
+      <li data-anim>성공한 대표들도 대부분 <strong>수많은 실패</strong>를 거쳤다</li>
+    </ul>
+    <div class="chips" data-anim>
+      <span class="chip" data-anim style="font-size:19px">시장이 틀릴 수 있다</span>
+      <span class="chip" data-anim style="font-size:19px">제품이 틀릴 수 있다</span>
+      <span class="chip" data-anim style="font-size:19px">사람을 잘못 만날 수 있다</span>
+      <span class="chip" data-anim style="font-size:19px">돈이 떨어질 수 있다</span>
+      <span class="chip" data-anim style="font-size:19px;border-color:var(--a);background:var(--a-s)">내가 틀릴 수도 있다</span>
+    </div>
+  </div>
+  <p class="punch" data-anim>그럼에도 <b>해야 합니다.</b></p>
+</section>
+
+<!-- ══════════ 33 ══════════ -->
+<section class="slide" data-accent="rose" data-title="15. 감당 가능한 정도로 망해라" data-group="PART 4 · 실패와 리스크">
+  <div class="kicker" data-anim><span class="dot"></span>PART 4 · 실패와 리스크</div>
+  <h2 class="title" data-anim><em>15.</em> 그러니까<br>감당 가능한 정도로 망해라</h2>
+  <ul class="bullets two">
+    <li data-anim>실패를 피하는 것이 목표가 아니다</li>
+    <li data-anim>가족까지 망하게 만들지 마라</li>
+    <li data-anim><strong>다시 일어날 수 있을 정도로</strong> 실패해라</li>
+    <li data-anim>다시 시작할 수 있는 선택지를 남겨라</li>
+    <li data-anim>전 재산을 걸지 마라</li>
+    <li data-anim>망하면서 자신만의 답을 찾아간다</li>
+  </ul>
+  <p class="punch" data-anim>실패하지 않는 창업가가 되는 것보다<br><b>다시 일어날 수 있는 창업가</b>가 되는 것이 중요하다.<br>
+    <span style="font-size:19px;font-weight:600;color:var(--ink-2)">첫 사업은 돈을 버는 과정이면서, 동시에 사업가가 되는 수업이다.</span></p>
+</section>
+
+<!-- ══════════ 34 ══════════ -->
+<section class="slide" data-accent="lav" data-title="16. 사업가의 그릇" data-group="PART 4 · 실패와 리스크">
+  <div class="kicker" data-anim><span class="dot"></span>PART 4 · 실패와 리스크</div>
+  <h2 class="title" data-anim><em>16.</em> 사업가의 그릇은<br>감당할 수 있는 문제의 크기다</h2>
+  <ul class="bullets">
+    <li data-anim>사업을 오래 하면 리스크에 무뎌진다</li>
+    <li data-anim>예전에는 작은 문제가 세상의 끝처럼 느껴진다</li>
+    <li data-anim>시간이 지나면 훨씬 큰 문제도 감당하게 된다</li>
+    <li data-anim>좋은 일에도 너무 들뜨지 말고, 나쁜 일에도 너무 무너지지 마라</li>
+    <li data-anim><strong>감정의 진폭을 줄여라</strong></li>
+  </ul>
+  <p class="punch" data-anim>문제가 작아지는 것이 아니다. <b>내가 커지는 것이다.</b></p>
+</section>
+
+<!-- ══════════ 35 PART 5 ══════════ -->
+<section class="slide slide--part" data-accent="sage" data-title="PART 5 구분" data-group="PART 5 · 대표는 무엇으로 버티는가">
+  <p class="part-no" data-anim>P A R T &nbsp;5</p>
+  <h2 class="part-title" data-anim>대표는<br>무엇으로 버티는가?</h2>
+  <div class="part-index" data-anim><span>17. 미션이 없으면 오래 못 간다</span><span>18. 외로운 대표가 되지 마라</span><span>19. 버티는 방법</span></div>
+</section>
+
+<!-- ══════════ 36 ══════════ -->
+<section class="slide" data-accent="sage" data-title="17. 미션이 없으면 오래 못 간다" data-group="PART 5 · 대표는 무엇으로 버티는가">
+  <div class="kicker" data-anim><span class="dot"></span>PART 5 · 대표는 무엇으로 버티는가</div>
+  <h2 class="title" data-anim><em>17.</em> 미션이 없으면 오래 못 간다</h2>
+  <div class="qcard" data-anim style="margin-bottom:24px">
+    <div class="q">스스로에게 던져야 할 질문</div>
+    <p style="font-size:29px">돈이 안 돼도 한동안 계속하고 싶은 일이 있는가?</p>
+  </div>
+  <ul class="bullets">
+    <li data-anim>회사의 미션은 멋있는 홈페이지 문구가 아니다</li>
+    <li data-anim><strong>내가 왜 이 일을 하는지</strong>를 설명하는 문장이다</li>
+    <li data-anim>돈만으로는 버티기 어려운 순간이 온다</li>
+    <li data-anim>힘든 날 다시 회사로 돌아가게 만드는 이유가 미션이다</li>
+  </ul>
+  <p class="punch" data-anim>무엇을 할지보다 <b>무엇을 하지 않을지</b>가 명확해진다.</p>
+</section>
+
+<!-- ══════════ 37 ══════════ -->
+<section class="slide" data-accent="sage" data-title="18. 외로운 대표가 되지 마라" data-group="PART 5 · 대표는 무엇으로 버티는가">
+  <div class="kicker" data-anim><span class="dot"></span>PART 5 · 대표는 무엇으로 버티는가</div>
+  <h2 class="title" data-anim><em>18.</em> 외로운 대표가 되지 마라</h2>
+  <ul class="bullets">
+    <li data-anim>대표는 <strong>외로운 자리</strong>다</li>
+    <li data-anim>직원이 모두 대표와 같은 꿈을 꾸지는 않는다</li>
+    <li data-anim>돈을 받기 위해 일하는 것도 당연하다</li>
+    <li data-anim>하지만 가끔 회사의 미션을 함께 믿는 사람이 나타난다 — <strong>그런 사람을 찾아라</strong></li>
+    <li data-anim>좋은 동료는 대표의 외로움을 줄여준다</li>
+  </ul>
+  <p class="punch" data-anim><b>같이 일하는 사람</b>과 <b>같이 회사를 만드는 사람</b>은 다르다.</p>
+</section>
+
+<!-- ══════════ 38 ══════════ -->
+<section class="slide" data-accent="mint" data-title="19. 힘든 날 버티는 방법" data-group="PART 5 · 대표는 무엇으로 버티는가">
+  <div class="kicker" data-anim><span class="dot"></span>PART 5 · 대표는 무엇으로 버티는가</div>
+  <h2 class="title" style="font-size:38px;margin-bottom:20px" data-anim><em>19.</em> 힘든 날 버티는 자기만의 방법을 만들어라</h2>
+  <div class="cards c4" style="margin-bottom:22px">
+    <div class="card" data-anim><div class="ico">🚶</div><h4>걸어라</h4><p>머리가 마비될 것 같으면 최소 30분이라도</p></div>
+    <div class="card" data-anim><div class="ico">📖</div><h4>책을 읽어라</h4><p>남의 시간을 빌려 배우는 가장 싼 방법</p></div>
+    <div class="card" data-anim><div class="ico">🧘</div><h4>감정을 정리할 시간</h4><p>판단은 감정이 가라앉은 뒤에</p></div>
+    <div class="card" data-anim><div class="ico">⚓</div><h4>의지할 철학</h4><p>뭐라도 붙잡을 문장을 가져라</p></div>
+  </div>
+  <div style="display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:center">
+    <div class="chips" style="flex-direction:column;align-items:stretch;gap:9px">
+      <span class="chip" data-anim style="text-align:center;padding:11px 18px">盡人事待天命 <span style="font-size:14px;color:var(--ink-3);font-weight:600">진인사대천명</span></span>
+      <span class="chip" data-anim style="text-align:center;padding:11px 18px">孟子 告子章 <span style="font-size:14px;color:var(--ink-3);font-weight:600">맹자 고자장</span></span>
+    </div>
+    <p style="font-size:16.5px;color:var(--ink-2);font-weight:550;line-height:1.7" data-anim>
+      시련은 내가 더 큰 일을 감당할 사람이 되는 과정이라고 생각한다.<br>
+      좋은 일과 나쁜 일은 크기가 비슷하다고 생각한다.<br>
+      시련이 오면 <b>“이걸 넘으면 또 하나 커진다”</b>고 생각한다.</p>
+  </div>
+  <p class="punch" data-anim>문제를 없애는 것이 아니라,<br><b>문제를 견딜 수 있는 사람이 되어가는 것</b>이 사업가의 삶이다.</p>
+</section>
+
+<!-- ══════════ 39 PART 6 ══════════ -->
+<section class="slide slide--part" data-accent="butter" data-title="PART 6 구분" data-group="PART 6 · 그런데 왜 계속 사업하세요?">
+  <p class="part-no" data-anim>P A R T &nbsp;6</p>
+  <h2 class="part-title" data-anim>그런데<br>왜 계속 사업하세요?</h2>
+  <div class="part-index" data-anim><span>20. 사업은 종합예술이다</span><span>21. 인맥 만들러 다니지 마라</span></div>
+</section>
+
+<!-- ══════════ 40 ══════════ -->
+<section class="slide" data-accent="butter" data-title="20. 사업은 종합예술이다" data-group="PART 6 · 그런데 왜 계속 사업하세요?">
+  <div class="kicker" data-anim><span class="dot"></span>PART 6 · 그런데 왜 계속 사업하세요?</div>
+  <h2 class="title" style="margin-bottom:20px" data-anim><em>20.</em> 사업은 종합예술이다</h2>
+  <div class="chips" style="margin-bottom:24px">
+    <span class="chip" data-anim>기술</span><span class="chip" data-anim>영업</span><span class="chip" data-anim>마케팅</span>
+    <span class="chip" data-anim>돈</span><span class="chip" data-anim>사람</span><span class="chip" data-anim>제품</span>
+    <span class="chip" data-anim>숫자</span><span class="chip" data-anim>법</span>
+  </div>
+  <ul class="bullets">
+    <li data-anim>기술만·영업만·마케팅만 잘해서는 안 된다</li>
+    <li data-anim>대표는 결국 <strong>모든 것을 연결하는 사람</strong>이다</li>
+    <li data-anim>처음에는 이게 사업인지도 모르고 시작했다</li>
+    <li data-anim>그냥 재미있어서 했던 일들이 일이 됐고, 어느 순간 <strong>일이 업(業)이 됐다</strong></li>
+  </ul>
+  <p class="punch" data-anim>주변의 오래 사업하는 사람들도 <b>비슷합니다.</b></p>
+</section>
+
+<!-- ══════════ 41 ══════════ -->
+<section class="slide" data-accent="butter" data-title="21. 인맥 만들러 다니지 마라" data-group="PART 6 · 그런데 왜 계속 사업하세요?">
+  <div class="kicker" data-anim><span class="dot"></span>PART 6 · 그런데 왜 계속 사업하세요?</div>
+  <h2 class="title" data-anim><em>21.</em> 인맥 만들러 다니지 마라</h2>
+  <ul class="bullets">
+    <li data-anim>대표 명함 들고 사람 만나러 다니는 것이 사업은 아니다</li>
+    <li data-anim>필요해서 사람을 만나는 것은 좋다</li>
+    <li data-anim>하지만 <strong>인맥 그 자체를 목적</strong>으로 움직이지 마라</li>
+    <li data-anim>내가 잘하면 인맥은 자연스럽게 생긴다</li>
+    <li data-anim>사람들이 만나고 싶은 사람이 되는 것이 먼저다</li>
+  </ul>
+  <p class="punch" data-anim>인맥을 만들려고 하지 말고,<br><b>사람들이 알고 싶어 하는 사람이 돼라.</b></p>
+</section>
+
+<!-- ══════════ 42 PART 7 ══════════ -->
+<section class="slide slide--part" data-accent="rose" data-title="PART 7 구분" data-group="PART 7 · 결국 무엇을 위해 사업하는가">
+  <p class="part-no" data-anim>P A R T &nbsp;7</p>
+  <h2 class="part-title" data-anim>결국 무엇을 위해<br>사업하는가?</h2>
+  <div class="part-index" data-anim><span>22. 행복해지기 위해서다</span><span>어느 쪽이든, 선택의 문제다</span></div>
+</section>
+
+<!-- ══════════ 43 ══════════ -->
+<section class="slide" data-accent="rose" data-title="22. 결국 행복해지기 위해서다" data-group="PART 7 · 결국 무엇을 위해 사업하는가">
+  <div class="kicker" data-anim><span class="dot"></span>PART 7 · 결국 무엇을 위해 사업하는가</div>
+  <h2 class="title" style="margin-bottom:20px" data-anim><em>22.</em> 사업을 하는 이유는<br>결국 행복해지기 위해서다</h2>
+  <div style="display:grid;grid-template-columns:270px 1fr;gap:44px;flex:1;min-height:0;align-items:center">
+    <div class="flowchain" data-anim>
+      <span class="node">왜 돈을 버는가</span>
+      <span class="node">왜 성공하고 싶은가</span>
+      <span class="node">왜 회사를 만드는가</span>
+      <span class="arr">▼</span>
+      <span class="node" style="background:var(--a);color:#fff;border-color:var(--a)">행복해지기 위해</span>
+    </div>
+    <div class="col">
+      <p style="font-size:15px;font-weight:800;color:var(--ink-3);letter-spacing:.08em;margin-bottom:14px" data-anim>하지만 사업을 하면</p>
+      <ul class="bullets two" style="gap:10px 30px">
+        <li data-anim>늘 불안할 수 있다</li>
+        <li data-anim>친구들과 다른 인생을 살 수도 있다</li>
+        <li data-anim>결혼이 늦어질 수도 있다</li>
+        <li data-anim>여행을 못 갈 수도 있다</li>
+        <li data-anim>가족을 늦게 꾸릴 수도 있다</li>
+        <li data-anim>남들이 당연하게 하는 것을 포기할 수도 있다</li>
+      </ul>
+    </div>
+  </div>
+  <p class="punch" data-anim>그래서 반드시 물어야 합니다.<br><b>나는 어떤 삶을 살 때 행복한가?</b></p>
+</section>
+
+<!-- ══════════ 44 ══════════ -->
+<section class="slide" data-accent="sky" data-title="선택의 문제다" data-group="PART 7 · 결국 무엇을 위해 사업하는가">
+  <div class="kicker" data-anim><span class="dot"></span>어느 것이 더 좋은 삶이라는 이야기가 아닙니다</div>
+  <div class="cards c2" style="flex:1;min-height:0;align-content:center;gap:28px">
+    <div class="card" data-anim style="padding:36px 34px;display:flex;flex-direction:column;justify-content:center">
+      <div class="ico" style="background:var(--sky-s);color:var(--sky)">A</div>
+      <h4 style="font-size:24px;margin-bottom:16px">안정을 선택하는 삶</h4>
+      <ul class="bullets" style="gap:9px">
+        <li style="font-size:19px">직장을 다니며 안정적으로 살고</li>
+        <li style="font-size:19px">좋은 배우자를 만나고</li>
+        <li style="font-size:19px">아이를 키우고</li>
+        <li style="font-size:19px">여행을 다니는 삶</li>
+      </ul>
+      <p style="margin-top:18px;font-size:19px;font-weight:750;color:var(--sky)">그것도 훌륭한 인생이다.</p>
+    </div>
+    <div class="card" data-anim style="padding:36px 34px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(150deg,var(--peach-s),var(--paper));border-color:var(--peach)">
+      <div class="ico" style="background:var(--peach-s);color:var(--peach)">B</div>
+      <h4 style="font-size:24px;margin-bottom:16px">만들어내는 삶</h4>
+      <ul class="bullets" style="gap:9px">
+        <li style="font-size:19px">내가 원하는 것을 만들고</li>
+        <li style="font-size:19px">내 판단으로 움직이고</li>
+        <li style="font-size:19px">없는 것을 만들어내고</li>
+        <li style="font-size:19px">내 방식대로 세상을 살아가는 삶</li>
+      </ul>
+      <p style="margin-top:18px;font-size:19px;font-weight:750;color:var(--peach)">그렇다면 사업을 선택할 수도 있다.</p>
+    </div>
+  </div>
+  <p class="punch" data-anim style="margin-top:26px">어느 것이 더 좋은 삶이라는 이야기가 아닙니다. <b>선택의 문제입니다.</b></p>
+</section>
+
+<!-- ══════════ 45 EPILOGUE ══════════ -->
+<section class="slide slide--part" data-accent="lav" data-title="EPILOGUE" data-group="EPILOGUE">
+  <p class="part-no" data-anim>E P I L O G U E</p>
+  <h2 class="part-title" data-anim>38살의 내가<br>25살의 나에게</h2>
+</section>
+
+<!-- ══════════ 46 ══════════ -->
+<section class="slide slide--statement" data-accent="lav" data-title="다시 돌아간다면" data-group="EPILOGUE">
+  <p class="statement" style="font-size:30px;line-height:1.62" data-anim>
+    다시 25살로 돌아간다면 창업을 하지 말라고 할 것인가?
+    <small data-anim style="font-size:22px">아마 말릴지도 모르겠습니다.<br>
+      사업은 생각했던 것보다 훨씬 힘들었고, 돈도 잃었고,<br>사람 때문에 힘들었고, 수없이 많은 문제를 겪었습니다.</small>
+    <small data-anim style="font-size:38px;font-weight:850;color:var(--ink);margin-top:32px;line-height:1.4">
+      그런데 25살의 제가 묻는다면,<br><span class="hl">“아니. 나는 또 할 것 같아. 더욱 철두철미하게.”</span></small>
+    <small data-anim>왜냐하면 저에게 사업은 돈을 버는 방법만은 아니었기 때문입니다.<br>
+      내가 어떤 사람인지 알았고, 어떤 삶을 원하는지 알았고, 세상을 보는 방식도 달라졌습니다.</small>
+  </p>
+</section>
+
+<!-- ══════════ 47 ══════════ -->
+<section class="slide slide--statement" data-accent="peach" data-title="가장 나답게 사는 방법" data-group="EPILOGUE">
+  <p class="statement" data-anim>창업은 인생에서<br><span class="hl">가장 나답게 살 수 있는</span><br>유일한 방법</p>
+</section>
+
+<!-- ══════════ 48 머스크 ══════════ -->
+<section class="slide slide--musk" data-title="일론 머스크의 말" data-group="EPILOGUE">
+  <div class="musk-bg"><img src="assets/musk-close.jpg" alt="Elon Musk interview"></div>
+  <div class="musk-inner">
+    <span class="musk-tag" data-anim>ELON MUSK</span>
+    <div class="musk-line" data-anim>
+      <p class="en">“I think it’s very difficult to start companies and quite painful.”</p>
+      <p class="ko">저는 창업을 하는 것이 정말 힘들고 매우 고통스럽다고 생각하거든요</p></div>
+    <div class="musk-line" data-anim>
+      <p class="en">“If you’re sort of wired to do it, then you should do it — but not otherwise.”</p>
+      <p class="ko">만약 운명처럼 연결되어 꼭 하셔야만 한다면 창업하시는 게 맞지만, 그렇지 않다면 하지 마세요</p></div>
+    <div class="musk-line" data-anim>
+      <p class="en">“So you must feel compelled to do it.”</p>
+      <p class="ko">무조건 해야겠다는 느낌을 받으셔야 하는데요</p></div>
+    <div class="musk-line" data-anim>
+      <p class="en">“If you need inspiring words, don’t do it.”</p>
+      <p class="ko">영감을 불러일으키는 말이 필요하다면 하지 마세요</p></div>
+    <a class="linkbtn" data-anim href="https://www.youtube.com/watch?v=JCRyvGPIC7E" target="_blank" rel="noopener">
+      영상 보기 <span class="ext">↗</span></a>
+  </div>
+</section>
+
+<!-- ══════════ 49 엔딩 ══════════ -->
+<section class="slide slide--end" data-title="응원합니다" data-group="EPILOGUE">
+  <h2 class="end-title" data-anim>여러분의 앞날을<br>진심으로 응원합니다.</h2>
+  <p class="end-sig" data-anim>고강이엔지(주) &nbsp;·&nbsp; <b>최준영</b></p>
+</section>
+
+</div><!-- /stage -->
+</div><!-- /deck -->
+
+<button class="edge l" id="edgePrev" aria-label="이전 슬라이드"></button>
+<button class="edge r" id="edgeNext" aria-label="다음 슬라이드"></button>
+
+<div class="hud">
+  <button id="btnToc" title="목차 (O)">☰</button>
+  <button id="btnPrev" title="이전 (←)">‹</button>
+  <div class="count"><span><b id="cur">1</b> / <span id="tot">49</span></span></div>
+  <button id="btnNext" title="다음 (→)">›</button>
+  <button id="btnFull" title="전체화면 (F)">⛶</button>
+</div>
+
+<div class="toc" id="toc">
+  <button class="toc-close" id="tocClose" aria-label="닫기">✕</button>
+  <h3>목 차</h3>
+  <div id="tocBody"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  const stage  = document.getElementById('stage');
+  const slides = Array.from(stage.querySelectorAll('.slide'));
+  const bar    = document.getElementById('bar');
+  const curEl  = document.getElementById('cur');
+  const totEl  = document.getElementById('tot');
+  const toc    = document.getElementById('toc');
+  const tocBody= document.getElementById('tocBody');
+
+  let idx = 0, hashLock = false;
+  totEl.textContent = slides.length;
+
+  /* ---------- 16:9 무대를 화면에 맞춰 스케일 ---------- */
+  function fit(){
+    const pad = window.innerWidth < 700 ? 12 : 40;
+    const s = Math.min((window.innerWidth - pad*2) / 1280, (window.innerHeight - pad*2) / 720);
+    stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+
+  /* ---------- 등장 애니메이션 순번 ---------- */
+  slides.forEach(sl => {
+    sl.querySelectorAll('[data-anim]').forEach((el, i) => el.style.setProperty('--i', i));
+  });
+
+  /* ---------- 숫자 카운트업 ---------- */
+  function countUp(slide){
+    slide.querySelectorAll('[data-count]').forEach(el => {
+      const target = parseFloat(el.dataset.count);
+      const dur = 900, t0 = performance.now();
+      function tick(now){
+        const p = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toLocaleString('ko-KR');
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      el.textContent = '0';
+      requestAnimationFrame(tick);
+    });
+  }
+
+  /* ---------- 슬라이드 이동 ---------- */
+  function go(n, push){
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    if (n === idx && slides[idx].classList.contains('is-active')) return;
+
+    slides.forEach((sl, i) => {
+      sl.classList.toggle('is-active', i === n);
+      sl.classList.toggle('is-prev', i < n);
+    });
+    idx = n;
+
+    bar.style.width = ((idx + 1) / slides.length * 100) + '%';
+    curEl.textContent = idx + 1;
+    countUp(slides[idx]);
+
+    document.querySelectorAll('.toc-list button').forEach((b, i) =>
+      b.classList.toggle('now', i === idx));
+
+    if (push !== false){
+      hashLock = true;
+      history.replaceState(null, '', '#' + (idx + 1));
+      setTimeout(() => hashLock = false, 0);
+    }
+  }
+  const next = () => go(idx + 1);
+  const prev = () => go(idx - 1);
+
+  /* ---------- 목차 ---------- */
+  (function buildToc(){
+    let html = '', lastGroup = null, open = false;
+    slides.forEach((sl, i) => {
+      const g = sl.dataset.group || '기타';
+      if (g !== lastGroup){
+        if (open) html += '</div></div>';
+        html += '<div class="toc-group"><div class="g-title">' + g + '</div><div class="toc-list">';
+        lastGroup = g; open = true;
+      }
+      html += '<button data-go="' + i + '"><span class="no">' + String(i+1).padStart(2,'0') +
+              '</span><span>' + (sl.dataset.title || '슬라이드') + '</span></button>';
+    });
+    if (open) html += '</div></div>';
+    tocBody.innerHTML = html;
+    tocBody.addEventListener('click', e => {
+      const b = e.target.closest('[data-go]');
+      if (!b) return;
+      go(+b.dataset.go);
+      closeToc();
+    });
+  })();
+
+  function openToc(){ toc.classList.add('is-open'); }
+  function closeToc(){ toc.classList.remove('is-open'); }
+  function toggleToc(){ toc.classList.contains('is-open') ? closeToc() : openToc(); }
+
+  /* ---------- 전체화면 ---------- */
+  function full(){
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+
+  /* ---------- 컨트롤 바인딩 ---------- */
+  document.getElementById('btnNext').onclick  = next;
+  document.getElementById('btnPrev').onclick  = prev;
+  document.getElementById('btnToc').onclick   = toggleToc;
+  document.getElementById('btnFull').onclick  = full;
+  document.getElementById('tocClose').onclick = closeToc;
+  document.getElementById('edgeNext').onclick = next;
+  document.getElementById('edgePrev').onclick = prev;
+
+  /* ---------- 키보드 ---------- */
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    switch (e.key){
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ':
+        e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+        e.preventDefault(); prev(); break;
+      case 'Home': e.preventDefault(); go(0); break;
+      case 'End':  e.preventDefault(); go(slides.length - 1); break;
+      case 'o': case 'O': case 'ㅐ': e.preventDefault(); toggleToc(); break;
+      case 'f': case 'F': case 'ㄹ': e.preventDefault(); full(); break;
+      case 'Escape': closeToc(); break;
+    }
+  });
+
+  /* ---------- 휠 ---------- */
+  let wheelLock = false;
+  document.addEventListener('wheel', e => {
+    if (toc.classList.contains('is-open')) return;
+    if (Math.abs(e.deltaY) < 18 || wheelLock) return;
+    wheelLock = true;
+    setTimeout(() => wheelLock = false, 620);
+    e.deltaY > 0 ? next() : prev();
+  }, {passive:true});
+
+  /* ---------- 터치 스와이프 ---------- */
+  let tx = 0, ty = 0;
+  document.addEventListener('touchstart', e => {
+    tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY;
+  }, {passive:true});
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - tx;
+    const dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) dx < 0 ? next() : prev();
+  }, {passive:true});
+
+  /* ---------- 주소창 해시로도 이동 ---------- */
+  window.addEventListener('hashchange', () => {
+    if (hashLock) return;
+    const n = parseInt(location.hash.replace('#',''), 10);
+    if (Number.isFinite(n) && n > 0) go(n - 1, false);
+  });
+
+  /* ---------- 시작 ---------- */
+  fit();
+  const fromHash = parseInt(location.hash.replace('#',''), 10);
+  go(Number.isFinite(fromHash) && fromHash > 0 ? fromHash - 1 : 0, false);
+  document.fonts?.ready.then(fit);
+})();
+</script>
+</body>
+</html>
