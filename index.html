@@ -464,6 +464,17 @@ a.figure{display:block;text-decoration:none;color:inherit;}
 .awards li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--a);opacity:.5;}
 .awards li b{color:var(--ink);font-weight:750;}
 
+/* ============================================================
+   전체화면 사진 슬라이드
+   ============================================================ */
+.slide--photo{padding:0;background:#14171C;}
+.slide--photo::before,.slide--photo::after{display:none;}
+.slide--photo img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;object-position:center;
+}
+
 /* 머스크 인용 슬라이드 */
 .slide--musk{padding:0;background:#1B1F26;}
 .slide--musk::before,.slide--musk::after{display:none;}
@@ -793,7 +804,7 @@ a.figure{display:block;text-decoration:none;color:inherit;}
     <div class="col" style="display:flex;flex-direction:column;min-height:0">
       <div class="story-flow" data-anim>퇴거 위기 <i>→</i> 양주공장 <i>→</i> 입찰 역전 <i>→</i> 전성기</div>
       <div class="steps">
-        <details class="step" data-anim open><summary><span class="n">13</span>한강에서 쫓겨날 위기<span class="caret">▾</span></summary>
+        <details class="step" data-anim open data-img="assets/todaybirth.jpg" data-cap="“오늘 태어난,” — 한강 공방에서 갓 나온 카본 프레임"><summary><span class="n">13</span>한강에서 쫓겨날 위기<span class="caret">▾</span></summary>
           <div class="body">서울시 시범사업 종료 → 정식 입찰 전환 → 기존 운영자와 갈등 → 퇴거 압박 → <b>열쇠 교체</b> → 집까지 찾아가 부탁</div></details>
         <details class="step" data-anim data-img="assets/yangju.jpg" data-cap="양주 130평 카본공장"><summary><span class="n">14</span>양주 카본공장<span class="caret">▾</span></summary>
           <div class="body">공방 사장에 대한 분노 → 직접 공장 결심 → <b>양주 130평 카본공장 설립</b> → 한강 철수</div></details>
@@ -812,11 +823,31 @@ a.figure{display:block;text-decoration:none;color:inherit;}
     <div class="story-aside" data-anim data-swap
          data-img="assets/hangang-yard.jpg" data-cap="반포한강 200평, 컨테이너 8동">
       <figure class="figure">
-        <img src="assets/hangang-yard.jpg" alt="한강 200평 사업장">
-        <figcaption>반포한강 200평, 컨테이너 8동</figcaption>
+        <img src="assets/todaybirth.jpg" alt="갓 나온 카본 프레임">
+        <figcaption>“오늘 태어난,” — 한강 공방에서 갓 나온 카본 프레임</figcaption>
       </figure>
     </div>
   </div>
+</section>
+
+<!-- ══════════ 수제 카본 로드 갤러리 (전체화면) ══════════ -->
+<section class="slide slide--photo" data-title="수제 카본 로드 ①" data-group="13년의 기록">
+  <img src="assets/gallery-1.jpg" alt="수제 카본 로드 전체 모습">
+</section>
+<section class="slide slide--photo" data-title="수제 카본 로드 ②" data-group="13년의 기록">
+  <img src="assets/gallery-2.jpg" alt="수제 카본 로드 앞모습">
+</section>
+<section class="slide slide--photo" data-title="수제 카본 로드 ③" data-group="13년의 기록">
+  <img src="assets/gallery-3.jpg" alt="프레임 도장 디테일">
+</section>
+<section class="slide slide--photo" data-title="수제 카본 로드 ④" data-group="13년의 기록">
+  <img src="assets/gallery-4.jpg" alt="탑튜브 그래픽 디테일">
+</section>
+<section class="slide slide--photo" data-title="수제 카본 로드 ⑤" data-group="13년의 기록">
+  <img src="assets/gallery-5.jpg" alt="다운튜브 그래픽 디테일">
+</section>
+<section class="slide slide--photo" data-title="수제 카본 로드 ⑥" data-group="13년의 기록">
+  <img src="assets/gallery-6.jpg" alt="수제 카본 로드 완성 모습">
 </section>
 
 <!-- ══════════ 11 스토리 4 ══════════ -->
@@ -1519,7 +1550,7 @@ a.figure{display:block;text-decoration:none;color:inherit;}
 <div class="hud">
   <button id="btnToc" title="목차 (O)">☰</button>
   <button id="btnPrev" title="이전 (←)">‹</button>
-  <div class="count"><span><b id="cur">1</b> / <span id="tot">49</span></span></div>
+  <div class="count"><span><b id="cur">1</b> / <span id="tot">55</span></span></div>
   <button id="btnNext" title="다음 (→)">›</button>
   <button id="btnFull" title="전체화면 (F)">⛶</button>
 </div>
